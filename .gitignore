@@ -6,3 +6,6 @@
 *.out
 # os
 .DS_Store
+
+# análises/KB locais (dados da comunidade — NÃO publicar)
+/docs/
