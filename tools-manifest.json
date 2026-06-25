@@ -1,0 +1,5288 @@
+{
+  "api_name": "circle",
+  "base_url": "https://{defaultHost}/api/admin/v2",
+  "description": "Every Circle Admin API operation, plus a local cache that makes member audits, bulk ops, and analytics free of API quota.",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "mcp": {
+    "endpoint_tools": "hidden",
+    "orchestration": "code"
+  },
+  "auth": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "env_vars": [
+      "CIRCLE_API_TOKEN"
+    ],
+    "env_var_specs": [
+      {
+        "name": "CIRCLE_API_TOKEN",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "access-groups_create",
+      "description": "Create Access Group. Required: access_group. Returns the new AccessGroup.",
+      "method": "POST",
+      "path": "/access_groups",
+      "params": [
+        {
+          "name": "access-group-description",
+          "wire_name": "access_group.description",
+          "type": "string",
+          "location": "body",
+          "description": "Description of the access group"
+        },
+        {
+          "name": "access-group-name",
+          "wire_name": "access_group.name",
+          "type": "string",
+          "location": "body",
+          "description": "Name of the access group",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "access-groups_delete",
+      "description": "Archive Access Group. Required: id. Returns the AccessGroupsDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/access_groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Access Group ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "access-groups_list",
+      "description": "List Access Groups. Optional: page, per_page, status (plus 2 more). Returns array of AccessGroup.",
+      "method": "GET",
+      "path": "/access_groups",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by access group status"
+        },
+        {
+          "name": "ids",
+          "type": "array",
+          "location": "query",
+          "description": "Filter by access group ids"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by access group name"
+        }
+      ]
+    },
+    {
+      "name": "access-groups_update",
+      "description": "Update Access Group. Required: id, access_group. Returns the updated AccessGroup.",
+      "method": "PUT",
+      "path": "/access_groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Access Group ID",
+          "required": true
+        },
+        {
+          "name": "access-group-description",
+          "wire_name": "access_group.description",
+          "type": "string",
+          "location": "body",
+          "description": "Description of the access group"
+        },
+        {
+          "name": "access-group-name",
+          "wire_name": "access_group.name",
+          "type": "string",
+          "location": "body",
+          "description": "Name of the access group"
+        }
+      ]
+    },
+    {
+      "name": "access-groups_community-member_get",
+      "description": "Show Community Member in an Access Group. Required: access_group_id, email. Returns the AccessGroupCommunityMember.",
+      "method": "GET",
+      "path": "/access_groups/{access_group_id}/community_member",
+      "params": [
+        {
+          "name": "access_group_id",
+          "type": "int",
+          "location": "path",
+          "description": "Access Group ID",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "location": "query",
+          "description": "Email",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "access-groups_community-members_create",
+      "description": "Add Member to Access Group. Required: access_group_id, email. Returns the new CommunityMembersCreateResponse.",
+      "method": "POST",
+      "path": "/access_groups/{access_group_id}/community_members",
+      "params": [
+        {
+          "name": "access_group_id",
+          "type": "int",
+          "location": "path",
+          "description": "Access group id",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "location": "body",
+          "description": "Email",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "access-groups_community-members_delete",
+      "description": "Remove Access Group Member. Required: access_group_id, email. Returns the CommunityMembersDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/access_groups/{access_group_id}/community_members",
+      "params": [
+        {
+          "name": "access_group_id",
+          "type": "int",
+          "location": "path",
+          "description": "Access group id",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "location": "query",
+          "description": "Email",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "access-groups_community-members_get",
+      "description": "List Community Members in an Access Group. Required: access_group_id. Optional: page, per_page. Returns array of AccessGroupCommunityMember.",
+      "method": "GET",
+      "path": "/access_groups/{access_group_id}/community_members",
+      "params": [
+        {
+          "name": "access_group_id",
+          "type": "int",
+          "location": "path",
+          "description": "Access Group ID",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        }
+      ]
+    },
+    {
+      "name": "access-groups_unarchive_update",
+      "description": "Unarchive Access Group. Required: id. Returns the updated AccessGroup.",
+      "method": "PATCH",
+      "path": "/access_groups/{id}/unarchive",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Access Group ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "advanced-search_list",
+      "description": "Advanced Search. Required: query. Optional: page, per_page, type (plus 2 more). Returns array of AdvancedSearchListItem.",
+      "method": "GET",
+      "path": "/advanced_search",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "location": "query",
+          "description": "Search query",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "location": "query",
+          "description": "Search type"
+        },
+        {
+          "name": "mention_scope",
+          "type": "string",
+          "location": "query",
+          "description": "Mention scope"
+        },
+        {
+          "name": "filters",
+          "type": "object",
+          "location": "query",
+          "description": "Filters"
+        }
+      ]
+    },
+    {
+      "name": "chat-preferences_update",
+      "description": "Update Chat Preferences. Optional: group_messaging_enabled, member_to_member_messaging_enabled, messaging_enabled (plus 1 more). Returns the updated ChatPreferences.",
+      "method": "PUT",
+      "path": "/chat_preferences",
+      "params": [
+        {
+          "name": "group_messaging_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Enable or disable group messaging for the community"
+        },
+        {
+          "name": "member_to_member_messaging_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Enable or disable member-to-member messaging for the community"
+        },
+        {
+          "name": "messaging_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Enable or disable messaging for the community"
+        },
+        {
+          "name": "voice_messages_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Enable or disable voice messages for the community"
+        }
+      ]
+    },
+    {
+      "name": "comments_create",
+      "description": "Create Comment. Required: body, post_id. Optional: created_at, parent_comment_id, skip_notifications (plus 1 more). Returns array of Comment.",
+      "method": "POST",
+      "path": "/comments",
+      "params": [
+        {
+          "name": "body",
+          "type": "string",
+          "location": "body",
+          "description": "Body",
+          "required": true
+        },
+        {
+          "name": "created_at",
+          "type": "string",
+          "location": "body",
+          "description": "Created at"
+        },
+        {
+          "name": "parent_comment_id",
+          "type": "int",
+          "location": "body",
+          "description": "Parent comment id"
+        },
+        {
+          "name": "post_id",
+          "type": "int",
+          "location": "body",
+          "description": "Post id",
+          "required": true
+        },
+        {
+          "name": "skip_notifications",
+          "type": "bool",
+          "location": "body",
+          "description": "Skip notifications"
+        },
+        {
+          "name": "updated_at",
+          "type": "string",
+          "location": "body",
+          "description": "Updated at"
+        }
+      ]
+    },
+    {
+      "name": "comments_delete",
+      "description": "Destroy Comment. Required: id. Returns the CommentsDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/comments/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "comments_get",
+      "description": "Show Comment. Required: id. Returns array of Comment.",
+      "method": "GET",
+      "path": "/comments/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "comments_list",
+      "description": "List Comments. Optional: page, per_page, space_id (plus 2 more). Returns array of Comment.",
+      "method": "GET",
+      "path": "/comments",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "query",
+          "description": "Space ID"
+        },
+        {
+          "name": "post_id",
+          "type": "int",
+          "location": "query",
+          "description": "Post ID"
+        },
+        {
+          "name": "search_text",
+          "type": "string",
+          "location": "query",
+          "description": "Search text"
+        }
+      ]
+    },
+    {
+      "name": "community_list",
+      "description": "Get community details. Returns the Community.",
+      "method": "GET",
+      "path": "/community",
+      "params": []
+    },
+    {
+      "name": "community_update",
+      "description": "Update Community. Optional: community, community_setting. Returns the updated Community.",
+      "method": "PUT",
+      "path": "/community",
+      "params": [
+        {
+          "name": "community-allow-signups-to-public-community",
+          "wire_name": "community.allow_signups_to_public_community",
+          "type": "bool",
+          "location": "body",
+          "description": "Allow signups to public community"
+        },
+        {
+          "name": "community-community-switcher-enabled",
+          "wire_name": "community.community_switcher_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Community switcher enabled"
+        },
+        {
+          "name": "community-custom-cta-for-share-links",
+          "wire_name": "community.custom_cta_for_share_links",
+          "type": "bool",
+          "location": "body",
+          "description": "Custom cta for share links"
+        },
+        {
+          "name": "community-custom-tos",
+          "wire_name": "community.custom_tos",
+          "type": "string",
+          "location": "body",
+          "description": "Custom tos"
+        },
+        {
+          "name": "community-custom-tos-enabled",
+          "wire_name": "community.custom_tos_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Custom tos enabled"
+        },
+        {
+          "name": "community-default-existing-member-space-id",
+          "wire_name": "community.default_existing_member_space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Default existing member space id"
+        },
+        {
+          "name": "community-default-logged-out-space-id",
+          "wire_name": "community.default_logged_out_space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Default logged out space id"
+        },
+        {
+          "name": "community-default-new-member-space-id",
+          "wire_name": "community.default_new_member_space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Default new member space id"
+        },
+        {
+          "name": "community-default-search-sorting",
+          "wire_name": "community.default_search_sorting",
+          "type": "string",
+          "location": "body",
+          "description": "Default search sorting"
+        },
+        {
+          "name": "community-digest-intro",
+          "wire_name": "community.digest_intro",
+          "type": "string",
+          "location": "body",
+          "description": "Digest intro"
+        },
+        {
+          "name": "community-digest-subject",
+          "wire_name": "community.digest_subject",
+          "type": "string",
+          "location": "body",
+          "description": "Digest subject"
+        },
+        {
+          "name": "community-digests-hide-comments",
+          "wire_name": "community.digests_hide_comments",
+          "type": "bool",
+          "location": "body",
+          "description": "Digests hide comments"
+        },
+        {
+          "name": "community-digests-hide-members",
+          "wire_name": "community.digests_hide_members",
+          "type": "bool",
+          "location": "body",
+          "description": "Digests hide members"
+        },
+        {
+          "name": "community-digests-hide-posts",
+          "wire_name": "community.digests_hide_posts",
+          "type": "bool",
+          "location": "body",
+          "description": "Digests hide posts"
+        },
+        {
+          "name": "community-digests-hide-stats",
+          "wire_name": "community.digests_hide_stats",
+          "type": "bool",
+          "location": "body",
+          "description": "Digests hide stats"
+        },
+        {
+          "name": "community-is-private",
+          "wire_name": "community.is_private",
+          "type": "bool",
+          "location": "body",
+          "description": "Is private"
+        },
+        {
+          "name": "community-locale",
+          "wire_name": "community.locale",
+          "type": "string",
+          "location": "body",
+          "description": "Locale"
+        },
+        {
+          "name": "community-locked-post-cta-body",
+          "wire_name": "community.locked_post_cta_body",
+          "type": "string",
+          "location": "body",
+          "description": "Locked post cta body"
+        },
+        {
+          "name": "community-locked-post-cta-button-text",
+          "wire_name": "community.locked_post_cta_button_text",
+          "type": "string",
+          "location": "body",
+          "description": "Locked post cta button text"
+        },
+        {
+          "name": "community-locked-post-cta-button-url",
+          "wire_name": "community.locked_post_cta_button_url",
+          "type": "string",
+          "location": "body",
+          "description": "Locked post cta button url"
+        },
+        {
+          "name": "community-locked-post-cta-heading",
+          "wire_name": "community.locked_post_cta_heading",
+          "type": "string",
+          "location": "body",
+          "description": "Locked post cta heading"
+        },
+        {
+          "name": "community-name",
+          "wire_name": "community.name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        },
+        {
+          "name": "community-private-signup-link-label",
+          "wire_name": "community.private_signup_link_label",
+          "type": "string",
+          "location": "body",
+          "description": "Private signup link label"
+        },
+        {
+          "name": "community-private-signup-link-url",
+          "wire_name": "community.private_signup_link_url",
+          "type": "string",
+          "location": "body",
+          "description": "Private signup link url"
+        },
+        {
+          "name": "community-reply-to-email",
+          "wire_name": "community.reply_to_email",
+          "type": "string",
+          "location": "body",
+          "description": "Reply to email"
+        },
+        {
+          "name": "community-slug",
+          "wire_name": "community.slug",
+          "type": "string",
+          "location": "body",
+          "description": "Slug"
+        },
+        {
+          "name": "community-weekly-digest-enabled",
+          "wire_name": "community.weekly_digest_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Weekly digest enabled"
+        },
+        {
+          "name": "community-white-label",
+          "wire_name": "community.white_label",
+          "type": "bool",
+          "location": "body",
+          "description": "White label"
+        },
+        {
+          "name": "community-setting-allow-members-to-go-live",
+          "wire_name": "community_setting.allow_members_to_go_live",
+          "type": "bool",
+          "location": "body",
+          "description": "Allow members to go live"
+        },
+        {
+          "name": "community-setting-allow-moderator-csv-download",
+          "wire_name": "community_setting.allow_moderator_csv_download",
+          "type": "bool",
+          "location": "body",
+          "description": "Allow moderator csv download"
+        },
+        {
+          "name": "community-setting-allow-profile-search-indexing",
+          "wire_name": "community_setting.allow_profile_search_indexing",
+          "type": "bool",
+          "location": "body",
+          "description": "Allow profile search indexing"
+        },
+        {
+          "name": "community-setting-community-activity-notifications-email-enabled",
+          "wire_name": "community_setting.community_activity_notifications_email_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Community activity notifications email enabled"
+        },
+        {
+          "name": "community-setting-community-activity-notifications-in-app-enabled",
+          "wire_name": "community_setting.community_activity_notifications_in_app_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Community activity notifications in app enabled"
+        },
+        {
+          "name": "community-setting-deactivate-account-enabled",
+          "wire_name": "community_setting.deactivate_account_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Deactivate account enabled"
+        },
+        {
+          "name": "community-setting-default-logged-out-redirect-id",
+          "wire_name": "community_setting.default_logged_out_redirect_id",
+          "type": "int",
+          "location": "body",
+          "description": "Default logged out redirect id"
+        },
+        {
+          "name": "community-setting-default-logged-out-redirect-type",
+          "wire_name": "community_setting.default_logged_out_redirect_type",
+          "type": "string",
+          "location": "body",
+          "description": "Default logged out redirect type"
+        },
+        {
+          "name": "community-setting-default-space-ids",
+          "wire_name": "community_setting.default_space_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Default space ids"
+        },
+        {
+          "name": "community-setting-desktop-app-community-visibility-enabled",
+          "wire_name": "community_setting.desktop_app_community_visibility_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Desktop app community visibility enabled"
+        },
+        {
+          "name": "community-setting-enforce-otp-for-signup",
+          "wire_name": "community_setting.enforce_otp_for_signup",
+          "type": "bool",
+          "location": "body",
+          "description": "Enforce otp for signup"
+        },
+        {
+          "name": "community-setting-hide-emails-on-member-profiles",
+          "wire_name": "community_setting.hide_emails_on_member_profiles",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide emails on member profiles"
+        },
+        {
+          "name": "community-setting-ios-app-enabled",
+          "wire_name": "community_setting.ios_app_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Ios app enabled"
+        },
+        {
+          "name": "community-setting-member-media-uploads-enabled",
+          "wire_name": "community_setting.member_media_uploads_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Member media uploads enabled"
+        },
+        {
+          "name": "community-setting-show-ios-app-banner",
+          "wire_name": "community_setting.show_ios_app_banner",
+          "type": "bool",
+          "location": "body",
+          "description": "Show ios app banner"
+        },
+        {
+          "name": "community-setting-truncate-post-body-in-email-notifications",
+          "wire_name": "community_setting.truncate_post_body_in_email_notifications",
+          "type": "bool",
+          "location": "body",
+          "description": "Truncate post body in email notifications"
+        }
+      ]
+    },
+    {
+      "name": "community-member-spaces_list",
+      "description": "List Community Member Spaces. Optional: page, per_page, community_member_id (plus 1 more). Returns array of Space.",
+      "method": "GET",
+      "path": "/community_member_spaces",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "community_member_id",
+          "type": "int",
+          "location": "query",
+          "description": "Community member id"
+        },
+        {
+          "name": "user_email",
+          "type": "string",
+          "location": "query",
+          "description": "User email"
+        }
+      ]
+    },
+    {
+      "name": "community-members_create",
+      "description": "Creates a community member with the given email. Avatar requires using the direct_upload flow first (upload to presigned URL, then use signed_id and url). Required: email. Optional: avatar, community_member_profile_fields, headline (plus 8 more). Returns the new CommunityMemberCreated.",
+      "method": "POST",
+      "path": "/community_members",
+      "params": [
+        {
+          "name": "avatar",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the avatar returned from the direct upload endpoint"
+        },
+        {
+          "name": "community_member_profile_fields",
+          "type": "object",
+          "location": "body",
+          "description": "Profile fields key value pairs"
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "location": "body",
+          "description": "Email",
+          "required": true
+        },
+        {
+          "name": "headline",
+          "type": "string",
+          "location": "body",
+          "description": "Headline"
+        },
+        {
+          "name": "is_flagged",
+          "type": "bool",
+          "location": "body",
+          "description": "Is flagged"
+        },
+        {
+          "name": "member_tag_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Member tag ids"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "location": "body",
+          "description": "Password"
+        },
+        {
+          "name": "preferences-messaging-enabled-by-admin",
+          "wire_name": "preferences.messaging_enabled_by_admin",
+          "type": "bool",
+          "location": "body",
+          "description": "Messaging enabled by admin"
+        },
+        {
+          "name": "skip_invitation",
+          "type": "bool",
+          "location": "body",
+          "description": "Skip invitation"
+        },
+        {
+          "name": "space_group_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Space group ids"
+        },
+        {
+          "name": "space_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Space ids"
+        }
+      ]
+    },
+    {
+      "name": "community-members_delete",
+      "description": "Deactivate a community member. Required: id. Returns the CommunityMembersDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/community_members/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "ID of the community member",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "community-members_get",
+      "description": "Show a community member. Required: id. Returns the CommunityMember.",
+      "method": "GET",
+      "path": "/community_members/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "ID of the community member",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "community-members_list",
+      "description": "List Community Members. Optional: page, per_page, status (plus 1 more). Returns array of CommunityMember.",
+      "method": "GET",
+      "path": "/community_members",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by member status. Defaults to `active`. - `active`: members who have completed profile setup (`profile_confirmed_at` is set). - `inactive`: invited members who have not yet completed profile setup. This is the same set shown in the admin UI under Audience → Manage → Invited. - `all`: both of the above."
+        },
+        {
+          "name": "member_tag_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Filter by Member Tag IDs (OR logic, comma-separated)"
+        }
+      ]
+    },
+    {
+      "name": "community-members_list-communitymembers",
+      "description": "Search a community member. Required: email. Returns the CommunityMember.",
+      "method": "GET",
+      "path": "/community_members/search",
+      "params": [
+        {
+          "name": "email",
+          "type": "string",
+          "location": "query",
+          "description": "Email of the community member",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "community-members_update",
+      "description": "Update a community member. Required: id. Optional: avatar, community_member_profile_fields, headline (plus 6 more). Returns the updated CommunityMember.",
+      "method": "PUT",
+      "path": "/community_members/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "ID of the community member",
+          "required": true
+        },
+        {
+          "name": "avatar",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the avatar returned from the direct upload endpoint"
+        },
+        {
+          "name": "community_member_profile_fields",
+          "type": "object",
+          "location": "body",
+          "description": "Profile fields key value pairs"
+        },
+        {
+          "name": "headline",
+          "type": "string",
+          "location": "body",
+          "description": "Headline"
+        },
+        {
+          "name": "is_flagged",
+          "type": "bool",
+          "location": "body",
+          "description": "Is flagged"
+        },
+        {
+          "name": "member_tag_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Member tag ids"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        },
+        {
+          "name": "preferences-make-my-email-public",
+          "wire_name": "preferences.make_my_email_public",
+          "type": "bool",
+          "location": "body",
+          "description": "Make my email public"
+        },
+        {
+          "name": "preferences-messaging-enabled",
+          "wire_name": "preferences.messaging_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Messaging enabled"
+        },
+        {
+          "name": "preferences-messaging-enabled-by-admin",
+          "wire_name": "preferences.messaging_enabled_by_admin",
+          "type": "bool",
+          "location": "body",
+          "description": "Messaging enabled by admin"
+        },
+        {
+          "name": "preferences-visible-in-member-directory",
+          "wire_name": "preferences.visible_in_member_directory",
+          "type": "bool",
+          "location": "body",
+          "description": "Visible in member directory"
+        },
+        {
+          "name": "space_group_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Space group ids"
+        },
+        {
+          "name": "space_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Space ids"
+        }
+      ]
+    },
+    {
+      "name": "community-members_access-groups_get",
+      "description": "List Access Groups a Community Member belongs to. Required: community_member_id. Optional: page, per_page. Returns array of AccessGroup.",
+      "method": "GET",
+      "path": "/community_members/{community_member_id}/access_groups",
+      "params": [
+        {
+          "name": "community_member_id",
+          "type": "int",
+          "location": "path",
+          "description": "Community Member ID",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        }
+      ]
+    },
+    {
+      "name": "community-members_ban-member_update",
+      "description": "Ban a community member and delete all associated records including posts, comments, likes, and chat messages. This action also bans the member's IP addresses and email. Required: id. Returns the updated BanMemberUpdateResponse.",
+      "method": "PUT",
+      "path": "/community_members/{id}/ban_member",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Community member ID to ban",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "community-members_delete-member_update",
+      "description": "Deletes a community member and all associated records including posts, comments, likes, and chat messages. This action permanently removes the member from the community. Required: id. Returns the updated DeleteMemberUpdateResponse.",
+      "method": "PUT",
+      "path": "/community_members/{id}/delete_member",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Community member ID to delete",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "community-segments_create",
+      "description": "Creates a community segment. Required: rules, title, visible. Optional: community_segment_consumer_attributes. Returns the new CommunitySegment.",
+      "method": "POST",
+      "path": "/community_segments",
+      "params": [
+        {
+          "name": "community-segment-consumer-attributes-consumer-id",
+          "wire_name": "community_segment_consumer_attributes.consumer_id",
+          "type": "string",
+          "location": "body",
+          "description": "Consumer id"
+        },
+        {
+          "name": "community-segment-consumer-attributes-consumer-type",
+          "wire_name": "community_segment_consumer_attributes.consumer_type",
+          "type": "string",
+          "location": "body",
+          "description": "Consumer type"
+        },
+        {
+          "name": "rules-rule-type",
+          "wire_name": "rules.rule_type",
+          "type": "string",
+          "location": "body",
+          "description": "Rule type",
+          "required": true
+        },
+        {
+          "name": "rules-rules",
+          "wire_name": "rules.rules",
+          "type": "string",
+          "location": "body",
+          "description": "Rules",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "location": "body",
+          "description": "Title",
+          "required": true
+        },
+        {
+          "name": "visible",
+          "type": "bool",
+          "location": "body",
+          "description": "Visible",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "community-segments_delete",
+      "description": "Delete a community segment. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/community_segments/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "ID of the community segment to delete",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "community-segments_list",
+      "description": "List Community Segments. Optional: page, per_page, title. Returns array of CommunitySegment.",
+      "method": "GET",
+      "path": "/community_segments",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by title"
+        }
+      ]
+    },
+    {
+      "name": "community-segments_update",
+      "description": "Updates an existing community segment. Required: id, rules, title, visible. Optional: community_segment_consumer_attributes. Returns the updated CommunitySegment.",
+      "method": "PUT",
+      "path": "/community_segments/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "ID of the community segment to update",
+          "required": true
+        },
+        {
+          "name": "community-segment-consumer-attributes-consumer-id",
+          "wire_name": "community_segment_consumer_attributes.consumer_id",
+          "type": "string",
+          "location": "body",
+          "description": "Consumer id"
+        },
+        {
+          "name": "community-segment-consumer-attributes-consumer-type",
+          "wire_name": "community_segment_consumer_attributes.consumer_type",
+          "type": "string",
+          "location": "body",
+          "description": "Consumer type"
+        },
+        {
+          "name": "rules-rule-type",
+          "wire_name": "rules.rule_type",
+          "type": "string",
+          "location": "body",
+          "description": "Rule type",
+          "required": true
+        },
+        {
+          "name": "rules-rules",
+          "wire_name": "rules.rules",
+          "type": "string",
+          "location": "body",
+          "description": "Rules",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "location": "body",
+          "description": "Title",
+          "required": true
+        },
+        {
+          "name": "visible",
+          "type": "bool",
+          "location": "body",
+          "description": "Visible",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "community-segments_duplicate_create",
+      "description": "Duplicate a community segment. Required: id, title. Returns the new CommunitySegment.",
+      "method": "POST",
+      "path": "/community_segments/{id}/duplicate",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "ID of the community segment to duplicate",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "location": "query",
+          "description": "Title for the duplicated community segment",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "course-lesson-progress_update",
+      "description": "Update Course Lesson Progress. Required: lesson_id, member_email, status. Returns the updated CourseLessonProgressUpdateResponse.",
+      "method": "PUT",
+      "path": "/course_lesson_progress",
+      "params": [
+        {
+          "name": "lesson_id",
+          "type": "int",
+          "location": "body",
+          "description": "Lesson id",
+          "required": true
+        },
+        {
+          "name": "member_email",
+          "type": "string",
+          "location": "body",
+          "description": "Member email",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "body",
+          "description": "Status",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "course-lessons_create",
+      "description": "Creates a lesson in a course section. section_id is required. Use rich_text_body instead of body_html for rich text content. Required: name, section_id. Optional: body_html, is_comments_enabled, is_featured_media_download_enabled (plus 3 more). Returns the new CourseLesson.",
+      "method": "POST",
+      "path": "/course_lessons",
+      "params": [
+        {
+          "name": "body_html",
+          "type": "string",
+          "location": "body",
+          "description": "Body html"
+        },
+        {
+          "name": "is_comments_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is comments enabled"
+        },
+        {
+          "name": "is_featured_media_download_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is featured media download enabled"
+        },
+        {
+          "name": "is_featured_media_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is featured media enabled"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name",
+          "required": true
+        },
+        {
+          "name": "rich-text-body-body-content",
+          "wire_name": "rich_text_body.body.content",
+          "type": "array",
+          "location": "body",
+          "description": "Content",
+          "required": true
+        },
+        {
+          "name": "rich-text-body-body-type",
+          "wire_name": "rich_text_body.body.type",
+          "type": "string",
+          "location": "body",
+          "description": "Type",
+          "required": true
+        },
+        {
+          "name": "section_id",
+          "type": "int",
+          "location": "body",
+          "description": "Section id",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "body",
+          "description": "Status"
+        }
+      ]
+    },
+    {
+      "name": "course-lessons_delete",
+      "description": "Delete a course lesson. Required: id. Returns the CourseLessonsDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/course_lessons/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Course lesson ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "course-lessons_get",
+      "description": "Show a course lesson. Required: id. Returns the CourseLesson.",
+      "method": "GET",
+      "path": "/course_lessons/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "ID of the course lesson",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "course-lessons_list",
+      "description": "List course lessons. Optional: page, per_page, section_id (plus 3 more). Returns array of CourseLesson.",
+      "method": "GET",
+      "path": "/course_lessons",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "section_id",
+          "type": "int",
+          "location": "query",
+          "description": "Section ID"
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "query",
+          "description": "Space ID"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Status"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "location": "query",
+          "description": "Sorting parameters (sort by name in ascending order, name in descending order, and by newest."
+        }
+      ]
+    },
+    {
+      "name": "course-lessons_update",
+      "description": "Updates a course lesson. Use rich_text_body instead of body_html for rich text content. Required: id. Optional: body_html, is_comments_enabled, is_featured_media_download_enabled (plus 4 more). Returns the updated CourseLesson.",
+      "method": "PATCH",
+      "path": "/course_lessons/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "ID of the course lesson",
+          "required": true
+        },
+        {
+          "name": "body_html",
+          "type": "string",
+          "location": "body",
+          "description": "Body html"
+        },
+        {
+          "name": "is_comments_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is comments enabled"
+        },
+        {
+          "name": "is_featured_media_download_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is featured media download enabled"
+        },
+        {
+          "name": "is_featured_media_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is featured media enabled"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        },
+        {
+          "name": "rich-text-body-body-content",
+          "wire_name": "rich_text_body.body.content",
+          "type": "array",
+          "location": "body",
+          "description": "Content",
+          "required": true
+        },
+        {
+          "name": "rich-text-body-body-type",
+          "wire_name": "rich_text_body.body.type",
+          "type": "string",
+          "location": "body",
+          "description": "Type",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "body",
+          "description": "Status"
+        }
+      ]
+    },
+    {
+      "name": "course-sections_create",
+      "description": "Create a course section. Required: name, space_id. Returns the new CourseSection.",
+      "method": "POST",
+      "path": "/course_sections",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name",
+          "required": true
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Space id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "course-sections_delete",
+      "description": "Delete a course section. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/course_sections/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Course section ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "course-sections_get",
+      "description": "Show a course section. Required: id. Returns the CourseSection.",
+      "method": "GET",
+      "path": "/course_sections/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "ID of the course section",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "course-sections_list",
+      "description": "List Course Sections. Optional: page, per_page, space_id (plus 1 more). Returns array of CourseSection.",
+      "method": "GET",
+      "path": "/course_sections",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "query",
+          "description": "Space ID of the course section"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "location": "query",
+          "description": "Sorting parameters (sort by name in ascending order, name in descending order, and by newest."
+        }
+      ]
+    },
+    {
+      "name": "course-sections_update",
+      "description": "Update a course section. Required: id, name. Returns the updated CourseSection.",
+      "method": "PUT",
+      "path": "/course_sections/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "ID of the course section",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "direct-uploads_create",
+      "description": "Creates a presigned URL for file upload. Upload the file via PUT to the returned direct_upload.url with the provided headers. The checksum is a base64-encoded MD5 hash of the file content. Required: blob. Returns the new DirectUploadResponse.",
+      "method": "POST",
+      "path": "/direct_uploads",
+      "params": [
+        {
+          "name": "blob-byte-size",
+          "wire_name": "blob.byte_size",
+          "type": "int",
+          "location": "body",
+          "description": "Byte size",
+          "required": true
+        },
+        {
+          "name": "blob-checksum",
+          "wire_name": "blob.checksum",
+          "type": "string",
+          "location": "body",
+          "description": "Checksum",
+          "required": true
+        },
+        {
+          "name": "blob-content-type",
+          "wire_name": "blob.content_type",
+          "type": "string",
+          "location": "body",
+          "description": "Content type",
+          "required": true
+        },
+        {
+          "name": "blob-filename",
+          "wire_name": "blob.filename",
+          "type": "string",
+          "location": "body",
+          "description": "Filename",
+          "required": true
+        },
+        {
+          "name": "blob-key",
+          "wire_name": "blob.key",
+          "type": "string",
+          "location": "body",
+          "description": "Key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "embeds_create",
+      "description": "Creates an embed from a URL and returns the embed data with an sgid. Required: url.",
+      "method": "POST",
+      "path": "/embeds",
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "location": "body",
+          "description": "The URL to embed (e.g., YouTube, Vimeo, etc.)",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "embeds_get",
+      "description": "Retrieves an embed by its sgid. Required: sgid. Returns the Embed.",
+      "method": "GET",
+      "path": "/embeds/{sgid}",
+      "params": [
+        {
+          "name": "sgid",
+          "type": "string",
+          "location": "path",
+          "description": "The sgid of the embed",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "event-attendees_create",
+      "description": "Create Event Attendee. Optional: event_id, member_email. Returns the new EventAttendeesCreateResponse.",
+      "method": "POST",
+      "path": "/event_attendees",
+      "params": [
+        {
+          "name": "event_id",
+          "type": "string",
+          "location": "body",
+          "description": "Event ID"
+        },
+        {
+          "name": "member_email",
+          "type": "string",
+          "location": "body",
+          "description": "Member Email"
+        }
+      ]
+    },
+    {
+      "name": "event-attendees_delete",
+      "description": "Delete Event Attendee. Optional: event_id, member_email. Returns the EventAttendeesDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/event_attendees",
+      "params": [
+        {
+          "name": "event_id",
+          "type": "string",
+          "location": "body",
+          "description": "Event ID"
+        },
+        {
+          "name": "member_email",
+          "type": "string",
+          "location": "body",
+          "description": "Member Email"
+        }
+      ]
+    },
+    {
+      "name": "event-attendees_list",
+      "description": "List Event Attendees. Required: event_id. Optional: page, per_page. Returns array of EventAttendee.",
+      "method": "GET",
+      "path": "/event_attendees",
+      "params": [
+        {
+          "name": "event_id",
+          "type": "string",
+          "location": "query",
+          "description": "Event ID",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        }
+      ]
+    },
+    {
+      "name": "events_create",
+      "description": "Creates an event in an event-type space. space_id must be provided both at the top level and inside the event object. Required: event, space_id. Returns array of int.",
+      "method": "POST",
+      "path": "/events",
+      "params": [
+        {
+          "name": "event-attendee-invite-attributes-invited-cohost-ids",
+          "wire_name": "event.attendee_invite_attributes.invited_cohost_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Invited cohost ids"
+        },
+        {
+          "name": "event-body",
+          "wire_name": "event.body",
+          "type": "string",
+          "location": "body",
+          "description": "Body"
+        },
+        {
+          "name": "event-cover-image",
+          "wire_name": "event.cover_image",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the cover image"
+        },
+        {
+          "name": "event-event-setting-attributes-confirmation-message-button-link",
+          "wire_name": "event.event_setting_attributes.confirmation_message_button_link",
+          "type": "string",
+          "location": "body",
+          "description": "Confirmation message button link"
+        },
+        {
+          "name": "event-event-setting-attributes-confirmation-message-button-title",
+          "wire_name": "event.event_setting_attributes.confirmation_message_button_title",
+          "type": "string",
+          "location": "body",
+          "description": "Confirmation message button title"
+        },
+        {
+          "name": "event-event-setting-attributes-confirmation-message-description",
+          "wire_name": "event.event_setting_attributes.confirmation_message_description",
+          "type": "string",
+          "location": "body",
+          "description": "Confirmation message description"
+        },
+        {
+          "name": "event-event-setting-attributes-confirmation-message-title",
+          "wire_name": "event.event_setting_attributes.confirmation_message_title",
+          "type": "string",
+          "location": "body",
+          "description": "Confirmation message title"
+        },
+        {
+          "name": "event-event-setting-attributes-duration-in-seconds",
+          "wire_name": "event.event_setting_attributes.duration_in_seconds",
+          "type": "int",
+          "location": "body",
+          "description": "Duration in seconds"
+        },
+        {
+          "name": "event-event-setting-attributes-enable-custom-thank-you-message",
+          "wire_name": "event.event_setting_attributes.enable_custom_thank_you_message",
+          "type": "bool",
+          "location": "body",
+          "description": "Enable custom thank you message"
+        },
+        {
+          "name": "event-event-setting-attributes-hide-attendees",
+          "wire_name": "event.event_setting_attributes.hide_attendees",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide attendees"
+        },
+        {
+          "name": "event-event-setting-attributes-hide-location-from-non-attendees",
+          "wire_name": "event.event_setting_attributes.hide_location_from_non_attendees",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide location from non attendees"
+        },
+        {
+          "name": "event-event-setting-attributes-host",
+          "wire_name": "event.event_setting_attributes.host",
+          "type": "string",
+          "location": "body",
+          "description": "Host"
+        },
+        {
+          "name": "event-event-setting-attributes-in-person-location",
+          "wire_name": "event.event_setting_attributes.in_person_location",
+          "type": "string",
+          "location": "body",
+          "description": "A stringified Google Places API result. JSON-serialize the Places API response object before sending. Stored as-is in the database."
+        },
+        {
+          "name": "event-event-setting-attributes-location-type",
+          "wire_name": "event.event_setting_attributes.location_type",
+          "type": "string",
+          "location": "body",
+          "description": "Location type"
+        },
+        {
+          "name": "event-event-setting-attributes-rsvp-disabled",
+          "wire_name": "event.event_setting_attributes.rsvp_disabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Rsvp disabled"
+        },
+        {
+          "name": "event-event-setting-attributes-rsvp-limit",
+          "wire_name": "event.event_setting_attributes.rsvp_limit",
+          "type": "int",
+          "location": "body",
+          "description": "Rsvp limit"
+        },
+        {
+          "name": "event-event-setting-attributes-rsvp-limit-enabled",
+          "wire_name": "event.event_setting_attributes.rsvp_limit_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Rsvp limit enabled"
+        },
+        {
+          "name": "event-event-setting-attributes-send-email-confirmation",
+          "wire_name": "event.event_setting_attributes.send_email_confirmation",
+          "type": "bool",
+          "location": "body",
+          "description": "Send email confirmation"
+        },
+        {
+          "name": "event-event-setting-attributes-send-email-reminder",
+          "wire_name": "event.event_setting_attributes.send_email_reminder",
+          "type": "bool",
+          "location": "body",
+          "description": "Send email reminder"
+        },
+        {
+          "name": "event-event-setting-attributes-send-in-app-notification-confirmation",
+          "wire_name": "event.event_setting_attributes.send_in_app_notification_confirmation",
+          "type": "bool",
+          "location": "body",
+          "description": "Send in app notification confirmation"
+        },
+        {
+          "name": "event-event-setting-attributes-send-in-app-notification-reminder",
+          "wire_name": "event.event_setting_attributes.send_in_app_notification_reminder",
+          "type": "bool",
+          "location": "body",
+          "description": "Send in app notification reminder"
+        },
+        {
+          "name": "event-event-setting-attributes-send-publish-email",
+          "wire_name": "event.event_setting_attributes.send_publish_email",
+          "type": "bool",
+          "location": "body",
+          "description": "Send publish email"
+        },
+        {
+          "name": "event-event-setting-attributes-starts-at",
+          "wire_name": "event.event_setting_attributes.starts_at",
+          "type": "string",
+          "location": "body",
+          "description": "Starts at"
+        },
+        {
+          "name": "event-event-setting-attributes-ticket-type",
+          "wire_name": "event.event_setting_attributes.ticket_type",
+          "type": "string",
+          "location": "body",
+          "description": "Ticket type"
+        },
+        {
+          "name": "event-event-setting-attributes-virtual-location-url",
+          "wire_name": "event.event_setting_attributes.virtual_location_url",
+          "type": "string",
+          "location": "body",
+          "description": "Virtual location url"
+        },
+        {
+          "name": "event-event-type",
+          "wire_name": "event.event_type",
+          "type": "string",
+          "location": "body",
+          "description": "Event type"
+        },
+        {
+          "name": "event-hide-from-featured-areas",
+          "wire_name": "event.hide_from_featured_areas",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide from featured areas"
+        },
+        {
+          "name": "event-meta-tag-attributes-meta-description",
+          "wire_name": "event.meta_tag_attributes.meta_description",
+          "type": "string",
+          "location": "body",
+          "description": "Meta description"
+        },
+        {
+          "name": "event-meta-tag-attributes-meta-title",
+          "wire_name": "event.meta_tag_attributes.meta_title",
+          "type": "string",
+          "location": "body",
+          "description": "Meta title"
+        },
+        {
+          "name": "event-meta-tag-attributes-opengraph-description",
+          "wire_name": "event.meta_tag_attributes.opengraph_description",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph description"
+        },
+        {
+          "name": "event-meta-tag-attributes-opengraph-image",
+          "wire_name": "event.meta_tag_attributes.opengraph_image",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph image"
+        },
+        {
+          "name": "event-meta-tag-attributes-opengraph-title",
+          "wire_name": "event.meta_tag_attributes.opengraph_title",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph title"
+        },
+        {
+          "name": "event-name",
+          "wire_name": "event.name",
+          "type": "string",
+          "location": "body",
+          "description": "Name",
+          "required": true
+        },
+        {
+          "name": "event-paywall-attributes-currency-id",
+          "wire_name": "event.paywall_attributes.currency_id",
+          "type": "int",
+          "location": "body",
+          "description": "Currency id"
+        },
+        {
+          "name": "event-paywall-attributes-description",
+          "wire_name": "event.paywall_attributes.description",
+          "type": "string",
+          "location": "body",
+          "description": "Description"
+        },
+        {
+          "name": "event-paywall-attributes-price-amount",
+          "wire_name": "event.paywall_attributes.price_amount",
+          "type": "float",
+          "location": "body",
+          "description": "Price amount"
+        },
+        {
+          "name": "event-recurring-setting-attributes-edit-mode",
+          "wire_name": "event.recurring_setting_attributes.edit_mode",
+          "type": "string",
+          "location": "body",
+          "description": "Edit mode"
+        },
+        {
+          "name": "event-recurring-setting-attributes-ends-at",
+          "wire_name": "event.recurring_setting_attributes.ends_at",
+          "type": "string",
+          "location": "body",
+          "description": "Ends at"
+        },
+        {
+          "name": "event-recurring-setting-attributes-frequency",
+          "wire_name": "event.recurring_setting_attributes.frequency",
+          "type": "string",
+          "location": "body",
+          "description": "Frequency"
+        },
+        {
+          "name": "event-recurring-setting-attributes-occurrences",
+          "wire_name": "event.recurring_setting_attributes.occurrences",
+          "type": "int",
+          "location": "body",
+          "description": "Occurrences"
+        },
+        {
+          "name": "event-slug",
+          "wire_name": "event.slug",
+          "type": "string",
+          "location": "body",
+          "description": "Slug"
+        },
+        {
+          "name": "event-space-id",
+          "wire_name": "event.space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Space id",
+          "required": true
+        },
+        {
+          "name": "event-status",
+          "wire_name": "event.status",
+          "type": "string",
+          "location": "body",
+          "description": "Status",
+          "required": true
+        },
+        {
+          "name": "event-thumbnail-image",
+          "wire_name": "event.thumbnail_image",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the thumbnail image"
+        },
+        {
+          "name": "event-topics",
+          "wire_name": "event.topics",
+          "type": "array",
+          "location": "body",
+          "description": "Topics"
+        },
+        {
+          "name": "event-user-id",
+          "wire_name": "event.user_id",
+          "type": "int",
+          "location": "body",
+          "description": "User id"
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Space id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "events_delete",
+      "description": "Delete Event. Required: id, space_id. Returns the EventsDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/events/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Event ID",
+          "required": true
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "query",
+          "description": "Space ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "events_get",
+      "description": "Get Event. Required: id. Returns array of int.",
+      "method": "GET",
+      "path": "/events/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Event ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "events_list",
+      "description": "List Events. Optional: page, per_page, space_id (plus 3 more). Returns array of Event.",
+      "method": "GET",
+      "path": "/events",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "query",
+          "description": "Filter events by event space ID"
+        },
+        {
+          "name": "filter_date[start_date]",
+          "type": "string",
+          "location": "query",
+          "description": "Start date for filtering events (format: YYYY-MM-DD)"
+        },
+        {
+          "name": "filter_date[end_date]",
+          "type": "string",
+          "location": "query",
+          "description": "End date for filtering events (format: YYYY-MM-DD)"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "location": "query",
+          "description": "Sort events - oldest (by created_at), start_date (by starts_at ascending), start_date_desc (by starts_at descending), default is newest (by published_at)"
+        }
+      ]
+    },
+    {
+      "name": "events_update",
+      "description": "Update Event. Required: id, event, space_id. Returns array of int.",
+      "method": "PUT",
+      "path": "/events/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Event ID",
+          "required": true
+        },
+        {
+          "name": "event-attendee-invite-attributes-invited-cohost-ids",
+          "wire_name": "event.attendee_invite_attributes.invited_cohost_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Invited cohost ids"
+        },
+        {
+          "name": "event-body",
+          "wire_name": "event.body",
+          "type": "string",
+          "location": "body",
+          "description": "Body"
+        },
+        {
+          "name": "event-cover-image",
+          "wire_name": "event.cover_image",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the cover image"
+        },
+        {
+          "name": "event-event-setting-attributes-confirmation-message-button-link",
+          "wire_name": "event.event_setting_attributes.confirmation_message_button_link",
+          "type": "string",
+          "location": "body",
+          "description": "Confirmation message button link"
+        },
+        {
+          "name": "event-event-setting-attributes-confirmation-message-button-title",
+          "wire_name": "event.event_setting_attributes.confirmation_message_button_title",
+          "type": "string",
+          "location": "body",
+          "description": "Confirmation message button title"
+        },
+        {
+          "name": "event-event-setting-attributes-confirmation-message-description",
+          "wire_name": "event.event_setting_attributes.confirmation_message_description",
+          "type": "string",
+          "location": "body",
+          "description": "Confirmation message description"
+        },
+        {
+          "name": "event-event-setting-attributes-confirmation-message-title",
+          "wire_name": "event.event_setting_attributes.confirmation_message_title",
+          "type": "string",
+          "location": "body",
+          "description": "Confirmation message title"
+        },
+        {
+          "name": "event-event-setting-attributes-duration-in-seconds",
+          "wire_name": "event.event_setting_attributes.duration_in_seconds",
+          "type": "int",
+          "location": "body",
+          "description": "Duration in seconds"
+        },
+        {
+          "name": "event-event-setting-attributes-enable-custom-thank-you-message",
+          "wire_name": "event.event_setting_attributes.enable_custom_thank_you_message",
+          "type": "bool",
+          "location": "body",
+          "description": "Enable custom thank you message"
+        },
+        {
+          "name": "event-event-setting-attributes-hide-attendees",
+          "wire_name": "event.event_setting_attributes.hide_attendees",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide attendees"
+        },
+        {
+          "name": "event-event-setting-attributes-hide-location-from-non-attendees",
+          "wire_name": "event.event_setting_attributes.hide_location_from_non_attendees",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide location from non attendees"
+        },
+        {
+          "name": "event-event-setting-attributes-host",
+          "wire_name": "event.event_setting_attributes.host",
+          "type": "string",
+          "location": "body",
+          "description": "Host"
+        },
+        {
+          "name": "event-event-setting-attributes-in-person-location",
+          "wire_name": "event.event_setting_attributes.in_person_location",
+          "type": "string",
+          "location": "body",
+          "description": "A stringified Google Places API result. JSON-serialize the Places API response object before sending. Stored as-is in the database."
+        },
+        {
+          "name": "event-event-setting-attributes-location-type",
+          "wire_name": "event.event_setting_attributes.location_type",
+          "type": "string",
+          "location": "body",
+          "description": "Location type"
+        },
+        {
+          "name": "event-event-setting-attributes-rsvp-disabled",
+          "wire_name": "event.event_setting_attributes.rsvp_disabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Rsvp disabled"
+        },
+        {
+          "name": "event-event-setting-attributes-rsvp-limit",
+          "wire_name": "event.event_setting_attributes.rsvp_limit",
+          "type": "int",
+          "location": "body",
+          "description": "Rsvp limit"
+        },
+        {
+          "name": "event-event-setting-attributes-rsvp-limit-enabled",
+          "wire_name": "event.event_setting_attributes.rsvp_limit_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Rsvp limit enabled"
+        },
+        {
+          "name": "event-event-setting-attributes-send-email-confirmation",
+          "wire_name": "event.event_setting_attributes.send_email_confirmation",
+          "type": "bool",
+          "location": "body",
+          "description": "Send email confirmation"
+        },
+        {
+          "name": "event-event-setting-attributes-send-email-reminder",
+          "wire_name": "event.event_setting_attributes.send_email_reminder",
+          "type": "bool",
+          "location": "body",
+          "description": "Send email reminder"
+        },
+        {
+          "name": "event-event-setting-attributes-send-in-app-notification-confirmation",
+          "wire_name": "event.event_setting_attributes.send_in_app_notification_confirmation",
+          "type": "bool",
+          "location": "body",
+          "description": "Send in app notification confirmation"
+        },
+        {
+          "name": "event-event-setting-attributes-send-in-app-notification-reminder",
+          "wire_name": "event.event_setting_attributes.send_in_app_notification_reminder",
+          "type": "bool",
+          "location": "body",
+          "description": "Send in app notification reminder"
+        },
+        {
+          "name": "event-event-setting-attributes-send-publish-email",
+          "wire_name": "event.event_setting_attributes.send_publish_email",
+          "type": "bool",
+          "location": "body",
+          "description": "Send publish email"
+        },
+        {
+          "name": "event-event-setting-attributes-starts-at",
+          "wire_name": "event.event_setting_attributes.starts_at",
+          "type": "string",
+          "location": "body",
+          "description": "Starts at"
+        },
+        {
+          "name": "event-event-setting-attributes-ticket-type",
+          "wire_name": "event.event_setting_attributes.ticket_type",
+          "type": "string",
+          "location": "body",
+          "description": "Ticket type"
+        },
+        {
+          "name": "event-event-setting-attributes-virtual-location-url",
+          "wire_name": "event.event_setting_attributes.virtual_location_url",
+          "type": "string",
+          "location": "body",
+          "description": "Virtual location url"
+        },
+        {
+          "name": "event-event-type",
+          "wire_name": "event.event_type",
+          "type": "string",
+          "location": "body",
+          "description": "Event type"
+        },
+        {
+          "name": "event-hide-from-featured-areas",
+          "wire_name": "event.hide_from_featured_areas",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide from featured areas"
+        },
+        {
+          "name": "event-meta-tag-attributes-meta-description",
+          "wire_name": "event.meta_tag_attributes.meta_description",
+          "type": "string",
+          "location": "body",
+          "description": "Meta description"
+        },
+        {
+          "name": "event-meta-tag-attributes-meta-title",
+          "wire_name": "event.meta_tag_attributes.meta_title",
+          "type": "string",
+          "location": "body",
+          "description": "Meta title"
+        },
+        {
+          "name": "event-meta-tag-attributes-opengraph-description",
+          "wire_name": "event.meta_tag_attributes.opengraph_description",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph description"
+        },
+        {
+          "name": "event-meta-tag-attributes-opengraph-image",
+          "wire_name": "event.meta_tag_attributes.opengraph_image",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph image"
+        },
+        {
+          "name": "event-meta-tag-attributes-opengraph-title",
+          "wire_name": "event.meta_tag_attributes.opengraph_title",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph title"
+        },
+        {
+          "name": "event-name",
+          "wire_name": "event.name",
+          "type": "string",
+          "location": "body",
+          "description": "Name",
+          "required": true
+        },
+        {
+          "name": "event-paywall-attributes-currency-id",
+          "wire_name": "event.paywall_attributes.currency_id",
+          "type": "int",
+          "location": "body",
+          "description": "Currency id"
+        },
+        {
+          "name": "event-paywall-attributes-description",
+          "wire_name": "event.paywall_attributes.description",
+          "type": "string",
+          "location": "body",
+          "description": "Description"
+        },
+        {
+          "name": "event-paywall-attributes-price-amount",
+          "wire_name": "event.paywall_attributes.price_amount",
+          "type": "float",
+          "location": "body",
+          "description": "Price amount"
+        },
+        {
+          "name": "event-recurring-setting-attributes-edit-mode",
+          "wire_name": "event.recurring_setting_attributes.edit_mode",
+          "type": "string",
+          "location": "body",
+          "description": "Edit mode"
+        },
+        {
+          "name": "event-recurring-setting-attributes-ends-at",
+          "wire_name": "event.recurring_setting_attributes.ends_at",
+          "type": "string",
+          "location": "body",
+          "description": "Ends at"
+        },
+        {
+          "name": "event-recurring-setting-attributes-frequency",
+          "wire_name": "event.recurring_setting_attributes.frequency",
+          "type": "string",
+          "location": "body",
+          "description": "Frequency"
+        },
+        {
+          "name": "event-recurring-setting-attributes-occurrences",
+          "wire_name": "event.recurring_setting_attributes.occurrences",
+          "type": "int",
+          "location": "body",
+          "description": "Occurrences"
+        },
+        {
+          "name": "event-slug",
+          "wire_name": "event.slug",
+          "type": "string",
+          "location": "body",
+          "description": "Slug"
+        },
+        {
+          "name": "event-space-id",
+          "wire_name": "event.space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Space id",
+          "required": true
+        },
+        {
+          "name": "event-status",
+          "wire_name": "event.status",
+          "type": "string",
+          "location": "body",
+          "description": "Status",
+          "required": true
+        },
+        {
+          "name": "event-thumbnail-image",
+          "wire_name": "event.thumbnail_image",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the thumbnail image"
+        },
+        {
+          "name": "event-topics",
+          "wire_name": "event.topics",
+          "type": "array",
+          "location": "body",
+          "description": "Topics"
+        },
+        {
+          "name": "event-user-id",
+          "wire_name": "event.user_id",
+          "type": "int",
+          "location": "body",
+          "description": "User id"
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Space id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "flagged-contents_create",
+      "description": "Report Flagged Content. Required: flagged_content. Returns the new FlaggedContent.",
+      "method": "POST",
+      "path": "/flagged_contents",
+      "params": [
+        {
+          "name": "flagged-content-content-id",
+          "wire_name": "flagged_content.content_id",
+          "type": "int",
+          "location": "body",
+          "description": "Content id",
+          "required": true
+        },
+        {
+          "name": "flagged-content-content-type",
+          "wire_name": "flagged_content.content_type",
+          "type": "string",
+          "location": "body",
+          "description": "Content type",
+          "required": true
+        },
+        {
+          "name": "flagged-content-reported-reason-body",
+          "wire_name": "flagged_content.reported_reason_body",
+          "type": "string",
+          "location": "body",
+          "description": "Reported reason body",
+          "required": true
+        },
+        {
+          "name": "flagged-content-reported-reason-type",
+          "wire_name": "flagged_content.reported_reason_type",
+          "type": "string",
+          "location": "body",
+          "description": "Reported reason type",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "flagged-contents_list",
+      "description": "List Flagged Contents. Optional: page, per_page, status. Returns array of FlaggedContent.",
+      "method": "GET",
+      "path": "/flagged_contents",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Status. Default: 'all'."
+        }
+      ]
+    },
+    {
+      "name": "forms_delete",
+      "description": "Deletes a form. Required: id. Returns the FormsDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/forms/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Form ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "forms_get",
+      "description": "Returns form details. Required: id.",
+      "method": "GET",
+      "path": "/forms/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Form ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "forms_list",
+      "description": "List Forms. Optional: page, per_page, name. Returns array of Form.",
+      "method": "GET",
+      "path": "/forms",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by form name"
+        }
+      ]
+    },
+    {
+      "name": "forms_update",
+      "description": "Updates a form with the provided parameters. Required: id. Optional: after_submission_action, elements, embed_display_format (plus 9 more). Returns the updated Form.",
+      "method": "PUT",
+      "path": "/forms/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Form ID",
+          "required": true
+        },
+        {
+          "name": "after_submission_action",
+          "type": "string",
+          "location": "body",
+          "description": "After submission action"
+        },
+        {
+          "name": "elements",
+          "type": "array",
+          "location": "body",
+          "description": "Elements"
+        },
+        {
+          "name": "embed_display_format",
+          "type": "string",
+          "location": "body",
+          "description": "Embed display format"
+        },
+        {
+          "name": "embed-styles-button-background-color",
+          "wire_name": "embed_styles.button.backgroundColor",
+          "type": "string",
+          "location": "body",
+          "description": "Background color"
+        },
+        {
+          "name": "embed-styles-button-color",
+          "wire_name": "embed_styles.button.color",
+          "type": "string",
+          "location": "body",
+          "description": "Color"
+        },
+        {
+          "name": "embed-styles-form-background-color",
+          "wire_name": "embed_styles.form.backgroundColor",
+          "type": "string",
+          "location": "body",
+          "description": "Background color"
+        },
+        {
+          "name": "embed-styles-form-color",
+          "wire_name": "embed_styles.form.color",
+          "type": "string",
+          "location": "body",
+          "description": "Color"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        },
+        {
+          "name": "popup_delay",
+          "type": "int",
+          "location": "body",
+          "description": "Popup delay"
+        },
+        {
+          "name": "popup_frequency",
+          "type": "int",
+          "location": "body",
+          "description": "Popup frequency"
+        },
+        {
+          "name": "redirect_url",
+          "type": "string",
+          "location": "body",
+          "description": "Redirect url"
+        },
+        {
+          "name": "standalone-page-styles-button-background-color",
+          "wire_name": "standalone_page_styles.button.backgroundColor",
+          "type": "string",
+          "location": "body",
+          "description": "Background color"
+        },
+        {
+          "name": "standalone-page-styles-button-color",
+          "wire_name": "standalone_page_styles.button.color",
+          "type": "string",
+          "location": "body",
+          "description": "Color"
+        },
+        {
+          "name": "standalone-page-styles-form-background-color",
+          "wire_name": "standalone_page_styles.form.backgroundColor",
+          "type": "string",
+          "location": "body",
+          "description": "Background color"
+        },
+        {
+          "name": "standalone-page-styles-form-color",
+          "wire_name": "standalone_page_styles.form.color",
+          "type": "string",
+          "location": "body",
+          "description": "Color"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "body",
+          "description": "Status"
+        },
+        {
+          "name": "thank_you_page_body",
+          "type": "string",
+          "location": "body",
+          "description": "Thank you page body"
+        },
+        {
+          "name": "thank_you_page_title",
+          "type": "string",
+          "location": "body",
+          "description": "Thank you page title"
+        }
+      ]
+    },
+    {
+      "name": "forms_duplicate_create",
+      "description": "Duplicate a form. Required: id. Returns the new Form.",
+      "method": "POST",
+      "path": "/forms/{id}/duplicate",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "ID of the form to duplicate",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "forms_submissions_create",
+      "description": "Create a form submission. Required: form_id, elements. Optional: submission_on_behalf_of. Returns the new FormSubmissionCreateResponse.",
+      "method": "POST",
+      "path": "/forms/{form_id}/submissions",
+      "params": [
+        {
+          "name": "form_id",
+          "type": "int",
+          "location": "path",
+          "description": "Form ID",
+          "required": true
+        },
+        {
+          "name": "elements",
+          "type": "array",
+          "location": "body",
+          "description": "Elements",
+          "required": true
+        },
+        {
+          "name": "submission_on_behalf_of",
+          "type": "string",
+          "location": "body",
+          "description": "Email of the contact on behalf of which the submission is being created"
+        }
+      ]
+    },
+    {
+      "name": "forms_submissions_get",
+      "description": "List form submissions. Required: form_id. Optional: page, per_page. Returns array of FormSubmission.",
+      "method": "GET",
+      "path": "/forms/{form_id}/submissions",
+      "params": [
+        {
+          "name": "form_id",
+          "type": "int",
+          "location": "path",
+          "description": "Form ID",
+          "required": true
+        },
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        }
+      ]
+    },
+    {
+      "name": "gamification_list",
+      "description": "Show Leaderboard. Optional: period. Returns array of LeaderboardMember.",
+      "method": "GET",
+      "path": "/gamification/leaderboard",
+      "params": [
+        {
+          "name": "period",
+          "type": "string",
+          "location": "query",
+          "description": "Leaderboard period, default is all time"
+        }
+      ]
+    },
+    {
+      "name": "invitation-links_delete",
+      "description": "Delete an invitation link by setting its status to deleted. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/invitation_links/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Invitation link ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "invitation-links_list",
+      "description": "List Invitation Links. Optional: page, per_page, name (plus 1 more). Returns array of InvitationLink.",
+      "method": "GET",
+      "path": "/invitation_links",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by invitation link name"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by invitation link status"
+        }
+      ]
+    },
+    {
+      "name": "invitation-links_revoke_update",
+      "description": "Revokes an invitation link. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/invitation_links/{id}/revoke",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Invitation link ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "live_get",
+      "description": "Returns the raw VTT transcripts for a given live room. Transcripts are sourced from the recording blob's media transcript via a polymorphic association. Required: room_id.",
+      "method": "GET",
+      "path": "/live/rooms/{room_id}/transcripts",
+      "params": [
+        {
+          "name": "room_id",
+          "type": "int",
+          "location": "path",
+          "description": "Live Room ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "live_list",
+      "description": "Returns a paginated list of live rooms for the community. Optional: page, per_page.",
+      "method": "GET",
+      "path": "/live/rooms",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        }
+      ]
+    },
+    {
+      "name": "member-tags_create",
+      "description": "Creates a new member tag. Optional: color, custom_emoji, display_format (plus 5 more). Returns the new MemberTag.",
+      "method": "POST",
+      "path": "/member_tags",
+      "params": [
+        {
+          "name": "color",
+          "type": "string",
+          "location": "body",
+          "description": "Color"
+        },
+        {
+          "name": "custom-emoji-emoji",
+          "wire_name": "custom_emoji.emoji",
+          "type": "string",
+          "location": "body",
+          "description": "Emoji"
+        },
+        {
+          "name": "custom-emoji-emoji-type",
+          "wire_name": "custom_emoji.emoji_type",
+          "type": "string",
+          "location": "body",
+          "description": "Emoji type"
+        },
+        {
+          "name": "custom-emoji-identifier",
+          "wire_name": "custom_emoji.identifier",
+          "type": "string",
+          "location": "body",
+          "description": "Identifier"
+        },
+        {
+          "name": "custom-emoji-signed-id",
+          "wire_name": "custom_emoji.signed_id",
+          "type": "string",
+          "location": "body",
+          "description": "Signed id"
+        },
+        {
+          "name": "display_format",
+          "type": "string",
+          "location": "body",
+          "description": "Display format"
+        },
+        {
+          "name": "display-locations-member-directory",
+          "wire_name": "display_locations.member_directory",
+          "type": "bool",
+          "location": "body",
+          "description": "Member directory"
+        },
+        {
+          "name": "display-locations-post-bio",
+          "wire_name": "display_locations.post_bio",
+          "type": "bool",
+          "location": "body",
+          "description": "Post bio"
+        },
+        {
+          "name": "display-locations-profile-page",
+          "wire_name": "display_locations.profile_page",
+          "type": "bool",
+          "location": "body",
+          "description": "Profile page"
+        },
+        {
+          "name": "emoji",
+          "type": "string",
+          "location": "body",
+          "description": "Emoji"
+        },
+        {
+          "name": "is_background_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is background enabled"
+        },
+        {
+          "name": "is_public",
+          "type": "bool",
+          "location": "body",
+          "description": "Is public"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        }
+      ]
+    },
+    {
+      "name": "member-tags_delete",
+      "description": "Deletes a member tag. Required: id. Returns the MemberTagsDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/member_tags/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Member tag ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "member-tags_get",
+      "description": "Shows a member tag's details. Required: id. Returns the MemberTag.",
+      "method": "GET",
+      "path": "/member_tags/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Member tag ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "member-tags_list",
+      "description": "Member Tags List. Optional: page, per_page, name (plus 2 more). Returns array of MemberTag.",
+      "method": "GET",
+      "path": "/member_tags",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "query",
+          "description": "Name of the member tag"
+        },
+        {
+          "name": "is_public",
+          "type": "bool",
+          "location": "query",
+          "description": "Whether the member tag is public"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "location": "query",
+          "description": "Sorting parameters (sort by name in ascending order, name in descending order, and by newest."
+        }
+      ]
+    },
+    {
+      "name": "member-tags_update",
+      "description": "Updates a member tag. Required: id. Optional: color, custom_emoji, display_format (plus 5 more). Returns the updated MemberTag.",
+      "method": "PUT",
+      "path": "/member_tags/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Member tag ID",
+          "required": true
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "location": "body",
+          "description": "Color"
+        },
+        {
+          "name": "custom-emoji-emoji",
+          "wire_name": "custom_emoji.emoji",
+          "type": "string",
+          "location": "body",
+          "description": "Emoji"
+        },
+        {
+          "name": "custom-emoji-emoji-type",
+          "wire_name": "custom_emoji.emoji_type",
+          "type": "string",
+          "location": "body",
+          "description": "Emoji type"
+        },
+        {
+          "name": "custom-emoji-identifier",
+          "wire_name": "custom_emoji.identifier",
+          "type": "string",
+          "location": "body",
+          "description": "Identifier"
+        },
+        {
+          "name": "custom-emoji-signed-id",
+          "wire_name": "custom_emoji.signed_id",
+          "type": "string",
+          "location": "body",
+          "description": "Signed id"
+        },
+        {
+          "name": "display_format",
+          "type": "string",
+          "location": "body",
+          "description": "Display format"
+        },
+        {
+          "name": "display-locations-member-directory",
+          "wire_name": "display_locations.member_directory",
+          "type": "bool",
+          "location": "body",
+          "description": "Member directory"
+        },
+        {
+          "name": "display-locations-post-bio",
+          "wire_name": "display_locations.post_bio",
+          "type": "bool",
+          "location": "body",
+          "description": "Post bio"
+        },
+        {
+          "name": "display-locations-profile-page",
+          "wire_name": "display_locations.profile_page",
+          "type": "bool",
+          "location": "body",
+          "description": "Profile page"
+        },
+        {
+          "name": "emoji",
+          "type": "string",
+          "location": "body",
+          "description": "Emoji"
+        },
+        {
+          "name": "is_background_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is background enabled"
+        },
+        {
+          "name": "is_public",
+          "type": "bool",
+          "location": "body",
+          "description": "Is public"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        }
+      ]
+    },
+    {
+      "name": "messages_create",
+      "description": "Create Message.",
+      "method": "POST",
+      "path": "/messages",
+      "params": []
+    },
+    {
+      "name": "page-profile-fields_list",
+      "description": "Get Page Profile Fields. Required: page_name. Returns array of PageProfileFieldsListItem.",
+      "method": "GET",
+      "path": "/page_profile_fields",
+      "params": [
+        {
+          "name": "page_name",
+          "type": "string",
+          "location": "query",
+          "description": "Page name",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "posts_create",
+      "description": "Creates a basic post in a basic-type space. Use tiptap_body instead of body_html for rich text content. Required: name, space_id. Optional: cover_image, created_at, hide_from_featured_areas (plus 19 more). Returns the new BasicPostCreatedResponse.",
+      "method": "POST",
+      "path": "/posts",
+      "params": [
+        {
+          "name": "cover_image",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the cover image"
+        },
+        {
+          "name": "created_at",
+          "type": "string",
+          "location": "body",
+          "description": "Created at"
+        },
+        {
+          "name": "hide_from_featured_areas",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide from featured areas"
+        },
+        {
+          "name": "hide_meta_info",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide meta info"
+        },
+        {
+          "name": "internal_custom_html",
+          "type": "string",
+          "location": "body",
+          "description": "Internal custom html"
+        },
+        {
+          "name": "is_comments_closed",
+          "type": "bool",
+          "location": "body",
+          "description": "Is comments closed"
+        },
+        {
+          "name": "is_comments_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is comments enabled"
+        },
+        {
+          "name": "is_liking_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is liking enabled"
+        },
+        {
+          "name": "is_pinned",
+          "type": "bool",
+          "location": "body",
+          "description": "Is pinned"
+        },
+        {
+          "name": "is_truncation_disabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is truncation disabled"
+        },
+        {
+          "name": "meta_description",
+          "type": "string",
+          "location": "body",
+          "description": "Meta description"
+        },
+        {
+          "name": "meta_title",
+          "type": "string",
+          "location": "body",
+          "description": "Meta title"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name",
+          "required": true
+        },
+        {
+          "name": "opengraph_description",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph description"
+        },
+        {
+          "name": "opengraph_title",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph title"
+        },
+        {
+          "name": "published_at",
+          "type": "string",
+          "location": "body",
+          "description": "Published at"
+        },
+        {
+          "name": "skip_notifications",
+          "type": "bool",
+          "location": "body",
+          "description": "Skip notifications"
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "location": "body",
+          "description": "Slug"
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Space id",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "body",
+          "description": "Status"
+        },
+        {
+          "name": "tiptap-body-body-content",
+          "wire_name": "tiptap_body.body.content",
+          "type": "array",
+          "location": "body",
+          "description": "Content",
+          "required": true
+        },
+        {
+          "name": "tiptap-body-body-type",
+          "wire_name": "tiptap_body.body.type",
+          "type": "string",
+          "location": "body",
+          "description": "Type",
+          "required": true
+        },
+        {
+          "name": "topics",
+          "type": "array",
+          "location": "body",
+          "description": "Topics"
+        },
+        {
+          "name": "user_email",
+          "type": "string",
+          "location": "body",
+          "description": "email of the author (preferred over user_id)"
+        },
+        {
+          "name": "user_id",
+          "type": "int",
+          "location": "body",
+          "description": "id of the author"
+        }
+      ]
+    },
+    {
+      "name": "posts_delete",
+      "description": "Delete Basic Post. Required: id. Returns the BasicPostDeletedResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/posts/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "posts_get",
+      "description": "Show Basic Post. Required: id. Returns array of int.",
+      "method": "GET",
+      "path": "/posts/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Post ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "posts_list",
+      "description": "List Basic Posts. Optional: page, per_page, space_id (plus 4 more). Returns array of BasicPost.",
+      "method": "GET",
+      "path": "/posts",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "query",
+          "description": "Basic type space ID"
+        },
+        {
+          "name": "space_group_id",
+          "type": "int",
+          "location": "query",
+          "description": "Space Group ID"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Post status"
+        },
+        {
+          "name": "search_text",
+          "type": "string",
+          "location": "query",
+          "description": "Search text"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "location": "query",
+          "description": "Sort by"
+        }
+      ]
+    },
+    {
+      "name": "posts_update",
+      "description": "Update Basic Post. Required: id. Optional: cover_image, hide_from_featured_areas, hide_meta_info (plus 15 more). Returns the updated BasicPostUpdatedResponse.",
+      "method": "PUT",
+      "path": "/posts/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        },
+        {
+          "name": "cover_image",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the cover image"
+        },
+        {
+          "name": "hide_from_featured_areas",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide from featured areas"
+        },
+        {
+          "name": "hide_meta_info",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide meta info"
+        },
+        {
+          "name": "internal_custom_html",
+          "type": "string",
+          "location": "body",
+          "description": "Internal custom html"
+        },
+        {
+          "name": "is_comments_closed",
+          "type": "bool",
+          "location": "body",
+          "description": "Is comments closed"
+        },
+        {
+          "name": "is_comments_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is comments enabled"
+        },
+        {
+          "name": "is_liking_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is liking enabled"
+        },
+        {
+          "name": "is_pinned",
+          "type": "bool",
+          "location": "body",
+          "description": "Is pinned"
+        },
+        {
+          "name": "is_truncation_disabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is truncation disabled"
+        },
+        {
+          "name": "meta_description",
+          "type": "string",
+          "location": "body",
+          "description": "Meta description"
+        },
+        {
+          "name": "meta_title",
+          "type": "string",
+          "location": "body",
+          "description": "Meta title"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        },
+        {
+          "name": "opengraph_description",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph description"
+        },
+        {
+          "name": "opengraph_title",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph title"
+        },
+        {
+          "name": "published_at",
+          "type": "string",
+          "location": "body",
+          "description": "Published at"
+        },
+        {
+          "name": "skip_notifications",
+          "type": "bool",
+          "location": "body",
+          "description": "Skip notifications"
+        },
+        {
+          "name": "tiptap-body-body-content",
+          "wire_name": "tiptap_body.body.content",
+          "type": "array",
+          "location": "body",
+          "description": "Content",
+          "required": true
+        },
+        {
+          "name": "tiptap-body-body-type",
+          "wire_name": "tiptap_body.body.type",
+          "type": "string",
+          "location": "body",
+          "description": "Type",
+          "required": true
+        },
+        {
+          "name": "topics",
+          "type": "array",
+          "location": "body",
+          "description": "Topics"
+        }
+      ]
+    },
+    {
+      "name": "posts_post-followers_delete",
+      "description": "Unfollow a post. Required: post_id, community_member_id. Destructive.",
+      "method": "DELETE",
+      "path": "/posts/{post_id}/post_followers",
+      "params": [
+        {
+          "name": "post_id",
+          "type": "int",
+          "location": "path",
+          "description": "Post ID",
+          "required": true
+        },
+        {
+          "name": "community_member_id",
+          "type": "int",
+          "location": "query",
+          "description": "Community Member ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "posts_summary_get",
+      "description": "Retrieve AI-generated summary for a specific post. Required: post_id. Returns the AiSummary.",
+      "method": "GET",
+      "path": "/posts/{post_id}/summary",
+      "params": [
+        {
+          "name": "post_id",
+          "type": "int",
+          "location": "path",
+          "description": "Post ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "profile-fields_list",
+      "description": "Profile Fields List. Optional: page, per_page, label (plus 1 more). Returns array of ProfileField.",
+      "method": "GET",
+      "path": "/profile_fields",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by label (case-insensitive partial match)"
+        },
+        {
+          "name": "archived",
+          "type": "string",
+          "location": "query",
+          "description": "Set to 'true' to search archived profile fields, omit or set to 'false' for active fields"
+        }
+      ]
+    },
+    {
+      "name": "profile-fields_archive_update",
+      "description": "Archive Profile Field. Required: id. Returns the updated ArchiveUpdateResponse.",
+      "method": "PUT",
+      "path": "/profile_fields/{id}/archive",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Profile field ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "profile-fields_unarchive_update",
+      "description": "Unarchive Profile Field. Required: id. Returns the updated UnarchiveUpdateResponse.",
+      "method": "PUT",
+      "path": "/profile_fields/{id}/unarchive",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Profile field ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "space-group-member_list",
+      "description": "Show Space Group Member. Required: email, space_group_id. Returns the SpaceGroupMember.",
+      "method": "GET",
+      "path": "/space_group_member",
+      "params": [
+        {
+          "name": "email",
+          "type": "string",
+          "location": "query",
+          "description": "Email of the user",
+          "required": true
+        },
+        {
+          "name": "space_group_id",
+          "type": "int",
+          "location": "query",
+          "description": "ID of the space group",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "space-group-members_create",
+      "description": "Create Space Group Member. Required: email, space_group_id. Returns the new SpaceGroupMembersCreateResponse.",
+      "method": "POST",
+      "path": "/space_group_members",
+      "params": [
+        {
+          "name": "email",
+          "type": "string",
+          "location": "body",
+          "description": "Email",
+          "required": true
+        },
+        {
+          "name": "space_group_id",
+          "type": "int",
+          "location": "body",
+          "description": "Space group id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "space-group-members_delete",
+      "description": "Destroy Space Group Member. Required: email, space_group_id. Returns the SpaceGroupMembersDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/space_group_members",
+      "params": [
+        {
+          "name": "email",
+          "type": "string",
+          "location": "query",
+          "description": "Email of the user",
+          "required": true
+        },
+        {
+          "name": "space_group_id",
+          "type": "int",
+          "location": "query",
+          "description": "ID of the space group",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "space-group-members_list",
+      "description": "List Space Group Members. Required: space_group_id. Optional: page, per_page, status. Returns array of SpaceGroupMember.",
+      "method": "GET",
+      "path": "/space_group_members",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "space_group_id",
+          "type": "int",
+          "location": "query",
+          "description": "Space Group ID",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Space group member status. By default, it returns all members."
+        }
+      ]
+    },
+    {
+      "name": "space-groups_create",
+      "description": "Create Space Group. Required: name, slug. Optional: add_members_to_space_group_on_space_join, allow_members_to_create_spaces, automatically_add_members_to_new_spaces (plus 3 more). Returns the new SpaceGroup.",
+      "method": "POST",
+      "path": "/space_groups",
+      "params": [
+        {
+          "name": "add_members_to_space_group_on_space_join",
+          "type": "bool",
+          "location": "body",
+          "description": "Add members to space group on space join"
+        },
+        {
+          "name": "allow_members_to_create_spaces",
+          "type": "bool",
+          "location": "body",
+          "description": "Allow members to create spaces"
+        },
+        {
+          "name": "automatically_add_members_to_new_spaces",
+          "type": "bool",
+          "location": "body",
+          "description": "Automatically add members to new spaces"
+        },
+        {
+          "name": "hide_members_count",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide members count"
+        },
+        {
+          "name": "hide_non_member_spaces_from_sidebar",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide non member spaces from sidebar"
+        },
+        {
+          "name": "is_hidden_from_non_members",
+          "type": "bool",
+          "location": "body",
+          "description": "Is hidden from non members"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "location": "body",
+          "description": "Slug",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "space-groups_delete",
+      "description": "Delete Space Group. Required: id. Returns the SpaceGroupsDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/space_groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Space Group ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "space-groups_get",
+      "description": "Show Space Group. Required: id. Returns the SpaceGroup.",
+      "method": "GET",
+      "path": "/space_groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Space Group ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "space-groups_list",
+      "description": "List Space Groups. Optional: page, per_page, name. Returns array of SpaceGroup.",
+      "method": "GET",
+      "path": "/space_groups",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by name"
+        }
+      ]
+    },
+    {
+      "name": "space-groups_update",
+      "description": "Update Space Group. Required: id. Optional: add_members_to_space_group_on_space_join, allow_members_to_create_spaces, automatically_add_members_to_new_spaces (plus 6 more). Returns the updated SpaceGroup.",
+      "method": "PUT",
+      "path": "/space_groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Space Group ID",
+          "required": true
+        },
+        {
+          "name": "add_members_to_space_group_on_space_join",
+          "type": "bool",
+          "location": "body",
+          "description": "Add members to space group on space join"
+        },
+        {
+          "name": "allow_members_to_create_spaces",
+          "type": "bool",
+          "location": "body",
+          "description": "Allow members to create spaces"
+        },
+        {
+          "name": "automatically_add_members_to_new_spaces",
+          "type": "bool",
+          "location": "body",
+          "description": "Automatically add members to new spaces"
+        },
+        {
+          "name": "hide_members_count",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide members count"
+        },
+        {
+          "name": "hide_non_member_spaces_from_sidebar",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide non member spaces from sidebar"
+        },
+        {
+          "name": "is_hidden_from_non_members",
+          "type": "bool",
+          "location": "body",
+          "description": "Is hidden from non members"
+        },
+        {
+          "name": "moderator_community_member_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Array of community member ids to add as moderators"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "location": "body",
+          "description": "Slug"
+        }
+      ]
+    },
+    {
+      "name": "space-member_list",
+      "description": "Show Space Member. Required: email, space_id. Returns the SpaceMember.",
+      "method": "GET",
+      "path": "/space_member",
+      "params": [
+        {
+          "name": "email",
+          "type": "string",
+          "location": "query",
+          "description": "Email",
+          "required": true
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "query",
+          "description": "Space ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "space-members_create",
+      "description": "Add Space Member. Required: email, space_id. Returns the new SpaceMembersCreateResponse.",
+      "method": "POST",
+      "path": "/space_members",
+      "params": [
+        {
+          "name": "email",
+          "type": "string",
+          "location": "body",
+          "description": "Email",
+          "required": true
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Space id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "space-members_delete",
+      "description": "Remove Space Member. Required: email, space_id. Returns the SpaceMembersDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/space_members",
+      "params": [
+        {
+          "name": "email",
+          "type": "string",
+          "location": "query",
+          "description": "Email",
+          "required": true
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "query",
+          "description": "Space ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "space-members_list",
+      "description": "List Space Members. Required: space_id. Optional: page, per_page, status. Returns array of SpaceMember.",
+      "method": "GET",
+      "path": "/space_members",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "query",
+          "description": "Space ID",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Space member status. By default, it returns all members."
+        }
+      ]
+    },
+    {
+      "name": "spaces_create",
+      "description": "Creates a space. space_type defaults to 'basic' if not provided. Use course_setting for course-type spaces. Access levels are controlled via is_private and is_hidden_from_non_members. Required: name, slug, space_group_id. Optional: course_setting, cover_image, cover_image_display_style (plus 40 more). Returns the new SpaceCreateResponse.",
+      "method": "POST",
+      "path": "/spaces",
+      "params": [
+        {
+          "name": "course-setting-course-type",
+          "wire_name": "course_setting.course_type",
+          "type": "string",
+          "location": "body",
+          "description": "Course type"
+        },
+        {
+          "name": "course-setting-custom-lesson-label",
+          "wire_name": "course_setting.custom_lesson_label",
+          "type": "string",
+          "location": "body",
+          "description": "Custom lesson label"
+        },
+        {
+          "name": "course-setting-custom-section-label",
+          "wire_name": "course_setting.custom_section_label",
+          "type": "string",
+          "location": "body",
+          "description": "Custom section label"
+        },
+        {
+          "name": "course-setting-enforce-lessons-order",
+          "wire_name": "course_setting.enforce_lessons_order",
+          "type": "bool",
+          "location": "body",
+          "description": "Enforce lessons order"
+        },
+        {
+          "name": "course-setting-new-comment-notification-enabled",
+          "wire_name": "course_setting.new_comment_notification_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "New comment notification enabled"
+        },
+        {
+          "name": "cover_image",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the cover image"
+        },
+        {
+          "name": "cover_image_display_style",
+          "type": "string",
+          "location": "body",
+          "description": "Cover image display style"
+        },
+        {
+          "name": "cover_image_visible",
+          "type": "bool",
+          "location": "body",
+          "description": "Cover image visible"
+        },
+        {
+          "name": "custom-emoji-emoji",
+          "wire_name": "custom_emoji.emoji",
+          "type": "string",
+          "location": "body",
+          "description": "Emoji"
+        },
+        {
+          "name": "default_comment_sort",
+          "type": "string",
+          "location": "body",
+          "description": "Default sort order for comments"
+        },
+        {
+          "name": "default_in_app_notification_setting",
+          "type": "string",
+          "location": "body",
+          "description": "Members will see an in-app notification when new events are posted"
+        },
+        {
+          "name": "default_member_sort",
+          "type": "string",
+          "location": "body",
+          "description": "Default sort order for members"
+        },
+        {
+          "name": "default_mention_in_app_notification_setting",
+          "type": "string",
+          "location": "body",
+          "description": "Members will see an in-app notification when mentioned"
+        },
+        {
+          "name": "default_mention_mobile_notification_setting",
+          "type": "string",
+          "location": "body",
+          "description": "Members will see a mobile notification when mentioned"
+        },
+        {
+          "name": "default_mobile_notification_setting",
+          "type": "string",
+          "location": "body",
+          "description": "Members will see a mobile notification when new events are posted"
+        },
+        {
+          "name": "default_notification_setting",
+          "type": "string",
+          "location": "body",
+          "description": "Members will receive an email notification when new events are posted"
+        },
+        {
+          "name": "default_sort",
+          "type": "string",
+          "location": "body",
+          "description": "Default sort"
+        },
+        {
+          "name": "default_tab",
+          "type": "string",
+          "location": "body",
+          "description": "Default tab to show when entering the space"
+        },
+        {
+          "name": "disable_member_post_covers",
+          "type": "bool",
+          "location": "body",
+          "description": "Disable cover images on member posts"
+        },
+        {
+          "name": "display_view",
+          "type": "string",
+          "location": "body",
+          "description": "Default display view for the space"
+        },
+        {
+          "name": "emoji",
+          "type": "string",
+          "location": "body",
+          "description": "Simple emoji string for the space"
+        },
+        {
+          "name": "event_auto_rsvp_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Only for event spaces"
+        },
+        {
+          "name": "hide_from_featured_areas",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide space from featured areas"
+        },
+        {
+          "name": "hide_from_sidebar",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide space from sidebar navigation"
+        },
+        {
+          "name": "hide_members_count",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide the member count display"
+        },
+        {
+          "name": "hide_post_settings",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide post settings"
+        },
+        {
+          "name": "hide_right_sidebar",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide right sidebar in space"
+        },
+        {
+          "name": "hide_sorting",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide sorting"
+        },
+        {
+          "name": "is_hidden",
+          "type": "bool",
+          "location": "body",
+          "description": "Is hidden"
+        },
+        {
+          "name": "is_hidden_from_non_members",
+          "type": "bool",
+          "location": "body",
+          "description": "Is hidden from non members"
+        },
+        {
+          "name": "is_post_disabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is post disabled"
+        },
+        {
+          "name": "is_private",
+          "type": "bool",
+          "location": "body",
+          "description": "Is private"
+        },
+        {
+          "name": "locked_button_label",
+          "type": "string",
+          "location": "body",
+          "description": "Locked button label"
+        },
+        {
+          "name": "locked_button_url",
+          "type": "string",
+          "location": "body",
+          "description": "Locked button url"
+        },
+        {
+          "name": "locked_page_description",
+          "type": "string",
+          "location": "body",
+          "description": "Locked page description"
+        },
+        {
+          "name": "locked_page_heading",
+          "type": "string",
+          "location": "body",
+          "description": "Locked page heading"
+        },
+        {
+          "name": "meta-tag-attributes-meta-description",
+          "wire_name": "meta_tag_attributes.meta_description",
+          "type": "string",
+          "location": "body",
+          "description": "Meta description"
+        },
+        {
+          "name": "meta-tag-attributes-meta-title",
+          "wire_name": "meta_tag_attributes.meta_title",
+          "type": "string",
+          "location": "body",
+          "description": "Meta title"
+        },
+        {
+          "name": "meta-tag-attributes-opengraph-description",
+          "wire_name": "meta_tag_attributes.opengraph_description",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph description"
+        },
+        {
+          "name": "meta-tag-attributes-opengraph-image",
+          "wire_name": "meta_tag_attributes.opengraph_image",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph image"
+        },
+        {
+          "name": "meta-tag-attributes-opengraph-title",
+          "wire_name": "meta_tag_attributes.opengraph_title",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph title"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name",
+          "required": true
+        },
+        {
+          "name": "pinned_posts_label",
+          "type": "string",
+          "location": "body",
+          "description": "Custom label for pinned posts"
+        },
+        {
+          "name": "prevent_members_from_adding_others",
+          "type": "bool",
+          "location": "body",
+          "description": "Prevent members from adding other members to the space"
+        },
+        {
+          "name": "require_topic_selection",
+          "type": "bool",
+          "location": "body",
+          "description": "Require topic selection when posting"
+        },
+        {
+          "name": "show_lock_icon_for_non_members",
+          "type": "bool",
+          "location": "body",
+          "description": "Show lock icon for non-members"
+        },
+        {
+          "name": "show_next_event",
+          "type": "bool",
+          "location": "body",
+          "description": "Show next event information for event spaces"
+        },
+        {
+          "name": "show_tab_bar",
+          "type": "bool",
+          "location": "body",
+          "description": "Show the tab bar navigation"
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "location": "body",
+          "description": "Slug",
+          "required": true
+        },
+        {
+          "name": "space_group_id",
+          "type": "int",
+          "location": "body",
+          "description": "Space group id",
+          "required": true
+        },
+        {
+          "name": "space_type",
+          "type": "string",
+          "location": "body",
+          "description": "Space type"
+        },
+        {
+          "name": "thumbnail_image",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the thumbnail image for event spaces"
+        },
+        {
+          "name": "topics",
+          "type": "array",
+          "location": "body",
+          "description": "Topics"
+        },
+        {
+          "name": "visible-tabs-members",
+          "wire_name": "visible_tabs.members",
+          "type": "bool",
+          "location": "body",
+          "description": "Show members tab"
+        },
+        {
+          "name": "visible-tabs-past",
+          "wire_name": "visible_tabs.past",
+          "type": "bool",
+          "location": "body",
+          "description": "Show past events tab"
+        },
+        {
+          "name": "visible-tabs-posts",
+          "wire_name": "visible_tabs.posts",
+          "type": "bool",
+          "location": "body",
+          "description": "Show posts tab"
+        },
+        {
+          "name": "visible-tabs-upcoming",
+          "wire_name": "visible_tabs.upcoming",
+          "type": "bool",
+          "location": "body",
+          "description": "Show upcoming events tab"
+        }
+      ]
+    },
+    {
+      "name": "spaces_delete",
+      "description": "Delete a space. Required: id. Returns the SpacesDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/spaces/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Space ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "spaces_get",
+      "description": "Show a space. Required: id. Returns the Space.",
+      "method": "GET",
+      "path": "/spaces/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Space ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "spaces_list",
+      "description": "List Spaces. Optional: page, per_page, sort. Returns array of Space.",
+      "method": "GET",
+      "path": "/spaces",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "location": "query",
+          "description": "Sort by"
+        }
+      ]
+    },
+    {
+      "name": "spaces_update",
+      "description": "Update Space. Required: id. Optional: chat_room_description, chat_room_show_history, course_setting_attributes (plus 43 more). Returns the updated Space.",
+      "method": "PUT",
+      "path": "/spaces/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Space ID",
+          "required": true
+        },
+        {
+          "name": "chat_room_description",
+          "type": "string",
+          "location": "body",
+          "description": "Description for the chat room in chat spaces"
+        },
+        {
+          "name": "chat_room_show_history",
+          "type": "bool",
+          "location": "body",
+          "description": "Show chat history to new members in chat spaces"
+        },
+        {
+          "name": "course-setting-attributes-custom-lesson-label",
+          "wire_name": "course_setting_attributes.custom_lesson_label",
+          "type": "string",
+          "location": "body",
+          "description": "Custom lesson label"
+        },
+        {
+          "name": "course-setting-attributes-custom-section-label",
+          "wire_name": "course_setting_attributes.custom_section_label",
+          "type": "string",
+          "location": "body",
+          "description": "Custom section label"
+        },
+        {
+          "name": "course-setting-attributes-enforce-lessons-order",
+          "wire_name": "course_setting_attributes.enforce_lessons_order",
+          "type": "bool",
+          "location": "body",
+          "description": "Enforce lessons order"
+        },
+        {
+          "name": "course-setting-attributes-new-comment-notification-enabled",
+          "wire_name": "course_setting_attributes.new_comment_notification_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "New comment notification enabled"
+        },
+        {
+          "name": "cover_image",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the cover image"
+        },
+        {
+          "name": "cover_image_display_style",
+          "type": "string",
+          "location": "body",
+          "description": "Cover image display style"
+        },
+        {
+          "name": "cover_image_visible",
+          "type": "bool",
+          "location": "body",
+          "description": "Cover image visible"
+        },
+        {
+          "name": "custom-emoji-emoji",
+          "wire_name": "custom_emoji.emoji",
+          "type": "string",
+          "location": "body",
+          "description": "Emoji"
+        },
+        {
+          "name": "default_comment_sort",
+          "type": "string",
+          "location": "body",
+          "description": "Default sort order for comments"
+        },
+        {
+          "name": "default_in_app_notification_setting",
+          "type": "string",
+          "location": "body",
+          "description": "Members will see an in-app notification when new events are posted"
+        },
+        {
+          "name": "default_member_sort",
+          "type": "string",
+          "location": "body",
+          "description": "Default sort order for members"
+        },
+        {
+          "name": "default_mention_in_app_notification_setting",
+          "type": "string",
+          "location": "body",
+          "description": "Members will see an in-app notification when mentioned"
+        },
+        {
+          "name": "default_mention_mobile_notification_setting",
+          "type": "string",
+          "location": "body",
+          "description": "Members will see a mobile notification when mentioned"
+        },
+        {
+          "name": "default_mobile_notification_setting",
+          "type": "string",
+          "location": "body",
+          "description": "Members will see a mobile notification when new events are posted"
+        },
+        {
+          "name": "default_notification_setting",
+          "type": "string",
+          "location": "body",
+          "description": "Members will receive an email notification when new events are posted"
+        },
+        {
+          "name": "default_sort",
+          "type": "string",
+          "location": "body",
+          "description": "Default sort"
+        },
+        {
+          "name": "default_tab",
+          "type": "string",
+          "location": "body",
+          "description": "Default tab to show when entering the space"
+        },
+        {
+          "name": "disable_member_post_covers",
+          "type": "bool",
+          "location": "body",
+          "description": "Disable cover images on member posts"
+        },
+        {
+          "name": "display_view",
+          "type": "string",
+          "location": "body",
+          "description": "Default display view for the space"
+        },
+        {
+          "name": "emoji",
+          "type": "string",
+          "location": "body",
+          "description": "Simple emoji string for the space"
+        },
+        {
+          "name": "event_auto_rsvp_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Only for event spaces"
+        },
+        {
+          "name": "hide_from_featured_areas",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide space from featured areas"
+        },
+        {
+          "name": "hide_from_sidebar",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide space from sidebar navigation"
+        },
+        {
+          "name": "hide_members_count",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide the member count display"
+        },
+        {
+          "name": "hide_post_settings",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide post settings"
+        },
+        {
+          "name": "hide_right_sidebar",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide right sidebar in space"
+        },
+        {
+          "name": "hide_sorting",
+          "type": "bool",
+          "location": "body",
+          "description": "Hide sorting"
+        },
+        {
+          "name": "is_hidden",
+          "type": "bool",
+          "location": "body",
+          "description": "Is hidden"
+        },
+        {
+          "name": "is_hidden_from_non_members",
+          "type": "bool",
+          "location": "body",
+          "description": "Is hidden from non members"
+        },
+        {
+          "name": "is_post_disabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is post disabled"
+        },
+        {
+          "name": "is_private",
+          "type": "bool",
+          "location": "body",
+          "description": "Is private"
+        },
+        {
+          "name": "locked_button_label",
+          "type": "string",
+          "location": "body",
+          "description": "Locked button label"
+        },
+        {
+          "name": "locked_button_url",
+          "type": "string",
+          "location": "body",
+          "description": "Locked button url"
+        },
+        {
+          "name": "locked_page_description",
+          "type": "string",
+          "location": "body",
+          "description": "Locked page description"
+        },
+        {
+          "name": "locked_page_heading",
+          "type": "string",
+          "location": "body",
+          "description": "Locked page heading"
+        },
+        {
+          "name": "meta-tag-attributes-meta-description",
+          "wire_name": "meta_tag_attributes.meta_description",
+          "type": "string",
+          "location": "body",
+          "description": "Meta description"
+        },
+        {
+          "name": "meta-tag-attributes-meta-title",
+          "wire_name": "meta_tag_attributes.meta_title",
+          "type": "string",
+          "location": "body",
+          "description": "Meta title"
+        },
+        {
+          "name": "meta-tag-attributes-opengraph-description",
+          "wire_name": "meta_tag_attributes.opengraph_description",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph description"
+        },
+        {
+          "name": "meta-tag-attributes-opengraph-image",
+          "wire_name": "meta_tag_attributes.opengraph_image",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph image"
+        },
+        {
+          "name": "meta-tag-attributes-opengraph-title",
+          "wire_name": "meta_tag_attributes.opengraph_title",
+          "type": "string",
+          "location": "body",
+          "description": "Opengraph title"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        },
+        {
+          "name": "pinned_posts_label",
+          "type": "string",
+          "location": "body",
+          "description": "Custom label for pinned posts"
+        },
+        {
+          "name": "prevent_members_from_adding_others",
+          "type": "bool",
+          "location": "body",
+          "description": "Prevent members from adding other members to the space"
+        },
+        {
+          "name": "require_topic_selection",
+          "type": "bool",
+          "location": "body",
+          "description": "Require topic selection when posting"
+        },
+        {
+          "name": "show_lock_icon_for_non_members",
+          "type": "bool",
+          "location": "body",
+          "description": "Show lock icon for non-members"
+        },
+        {
+          "name": "show_next_event",
+          "type": "bool",
+          "location": "body",
+          "description": "Show next event information for event spaces"
+        },
+        {
+          "name": "show_tab_bar",
+          "type": "bool",
+          "location": "body",
+          "description": "Show the tab bar navigation"
+        },
+        {
+          "name": "space_group_id",
+          "type": "int",
+          "location": "body",
+          "description": "Space group id"
+        },
+        {
+          "name": "thumbnail_image",
+          "type": "string",
+          "location": "body",
+          "description": "signed_id of the thumbnail image for event spaces"
+        },
+        {
+          "name": "topics",
+          "type": "array",
+          "location": "body",
+          "description": "Topics"
+        },
+        {
+          "name": "visible-tabs-members",
+          "wire_name": "visible_tabs.members",
+          "type": "bool",
+          "location": "body",
+          "description": "Show members tab"
+        },
+        {
+          "name": "visible-tabs-past",
+          "wire_name": "visible_tabs.past",
+          "type": "bool",
+          "location": "body",
+          "description": "Show past events tab"
+        },
+        {
+          "name": "visible-tabs-posts",
+          "wire_name": "visible_tabs.posts",
+          "type": "bool",
+          "location": "body",
+          "description": "Show posts tab"
+        },
+        {
+          "name": "visible-tabs-upcoming",
+          "wire_name": "visible_tabs.upcoming",
+          "type": "bool",
+          "location": "body",
+          "description": "Show upcoming events tab"
+        }
+      ]
+    },
+    {
+      "name": "spaces_ai-summaries_get",
+      "description": "Summarize a space. Required: space_id. Optional: date_from, first_unread_message_id. Returns array of AiSummariesGetItem.",
+      "method": "GET",
+      "path": "/spaces/{space_id}/ai_summaries",
+      "params": [
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "path",
+          "description": "Space ID",
+          "required": true
+        },
+        {
+          "name": "date_from",
+          "type": "string",
+          "location": "query",
+          "description": "Filters messages created after the provided ISO8601 timestamp"
+        },
+        {
+          "name": "first_unread_message_id",
+          "type": "int",
+          "location": "query",
+          "description": "First unread message ID to include additional chat context"
+        }
+      ]
+    },
+    {
+      "name": "spaces_events_create",
+      "description": "Duplicate Event. Required: space_id, id, event. Returns array of int.",
+      "method": "POST",
+      "path": "/spaces/{space_id}/events/{id}/duplicate",
+      "params": [
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "path",
+          "description": "Space ID",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Event ID",
+          "required": true
+        },
+        {
+          "name": "event-space-id",
+          "wire_name": "event.space_id",
+          "type": "int",
+          "location": "body",
+          "description": "Target Space ID for the duplicate event",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "spaces_images_create",
+      "description": "Create Image Post. Required: space_id, gallery_attributes. Optional: is_comments_enabled, is_liking_enabled, is_pinned (plus 6 more). Returns the new ImagePostCreatedResponse.",
+      "method": "POST",
+      "path": "/spaces/{space_id}/images/posts",
+      "params": [
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "path",
+          "description": "Image space ID",
+          "required": true
+        },
+        {
+          "name": "gallery-attributes-downloadable-images",
+          "wire_name": "gallery_attributes.downloadable_images",
+          "type": "bool",
+          "location": "body",
+          "description": "Downloadable images"
+        },
+        {
+          "name": "gallery-attributes-images-attributes",
+          "wire_name": "gallery_attributes.images_attributes",
+          "type": "array",
+          "location": "body",
+          "description": "Images attributes"
+        },
+        {
+          "name": "is_comments_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is comments enabled"
+        },
+        {
+          "name": "is_liking_enabled",
+          "type": "bool",
+          "location": "body",
+          "description": "Is liking enabled"
+        },
+        {
+          "name": "is_pinned",
+          "type": "bool",
+          "location": "body",
+          "description": "whether the post should be pinned to the top"
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "location": "body",
+          "description": "Slug"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "body",
+          "description": "Status"
+        },
+        {
+          "name": "tiptap-body-body",
+          "wire_name": "tiptap_body.body",
+          "type": "object",
+          "location": "body",
+          "description": "Body"
+        },
+        {
+          "name": "topics",
+          "type": "array",
+          "location": "body",
+          "description": "Topics"
+        },
+        {
+          "name": "user_email",
+          "type": "string",
+          "location": "body",
+          "description": "email of the author (preferred over user_id)"
+        },
+        {
+          "name": "user_id",
+          "type": "int",
+          "location": "body",
+          "description": "id of the author"
+        }
+      ]
+    },
+    {
+      "name": "spaces_images_create-spaces",
+      "description": "Duplicate Image Post. Required: space_id, id. Optional: post. Returns the new ImagePostCreatedResponse.",
+      "method": "POST",
+      "path": "/spaces/{space_id}/images/posts/{id}/duplicate",
+      "params": [
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "path",
+          "description": "Image space ID",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Image post ID",
+          "required": true
+        },
+        {
+          "name": "post-send-notifications",
+          "wire_name": "post.send_notifications",
+          "type": "bool",
+          "location": "body",
+          "description": "Send notifications"
+        }
+      ]
+    },
+    {
+      "name": "spaces_images_delete",
+      "description": "Delete Image Post. Required: space_id, id. Returns the BasicPostDeletedResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/spaces/{space_id}/images/posts/{id}",
+      "params": [
+        {
+          "name": "space_id",
+          "type": "int",
+          "location": "path",
+          "description": "Image space ID",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Image post ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "tagged-members_create",
+      "description": "Create Tagged Member. Required: member_tag_id, user_email. Returns the new TaggedMembersCreateResponse.",
+      "method": "POST",
+      "path": "/tagged_members",
+      "params": [
+        {
+          "name": "member_tag_id",
+          "type": "int",
+          "location": "body",
+          "description": "Member tag id",
+          "required": true
+        },
+        {
+          "name": "user_email",
+          "type": "string",
+          "location": "body",
+          "description": "User email",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "tagged-members_delete",
+      "description": "Delete Tagged Member. Required: user_email, member_tag_id. Destructive.",
+      "method": "DELETE",
+      "path": "/tagged_members",
+      "params": [
+        {
+          "name": "user_email",
+          "type": "string",
+          "location": "query",
+          "description": "User Email",
+          "required": true
+        },
+        {
+          "name": "member_tag_id",
+          "type": "int",
+          "location": "query",
+          "description": "Member Tag ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "tagged-members_get",
+      "description": "Get Tagged Member. Required: id. Returns the TaggedMember.",
+      "method": "GET",
+      "path": "/tagged_members/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Tagged Member ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "tagged-members_list",
+      "description": "List Tagged Members. Optional: page, per_page, member_tag_ids. Returns array of TaggedMember.",
+      "method": "GET",
+      "path": "/tagged_members",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "member_tag_ids",
+          "type": "array",
+          "location": "query",
+          "description": "Filter by Member Tag IDs (OR logic, comma-separated)"
+        }
+      ]
+    },
+    {
+      "name": "topics_create",
+      "description": "Creates a topic. Optional: admin_only, name, space_ids. Returns array of int.",
+      "method": "POST",
+      "path": "/topics",
+      "params": [
+        {
+          "name": "admin_only",
+          "type": "bool",
+          "location": "body",
+          "description": "Toggles if only admins and moderators can select this topic"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        },
+        {
+          "name": "space_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Array of space IDs to be assigned to the topic"
+        }
+      ]
+    },
+    {
+      "name": "topics_delete",
+      "description": "Deletes a topic. Required: id. Returns the TopicsDeleteResponse. Destructive.",
+      "method": "DELETE",
+      "path": "/topics/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Topic ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "topics_get",
+      "description": "Show topic details. Required: id. Returns array of int.",
+      "method": "GET",
+      "path": "/topics/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Topic ID",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "topics_list",
+      "description": "Lists topics. Optional: page, per_page, name (plus 1 more). Returns array of Topic.",
+      "method": "GET",
+      "path": "/topics",
+      "params": [
+        {
+          "name": "page",
+          "type": "int",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "per_page",
+          "type": "int",
+          "location": "query",
+          "description": "Number of records per page"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "query",
+          "description": "query by name"
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "location": "query",
+          "description": "Sorting parameters (sort by name in ascending order, name in descending order, and by newest."
+        }
+      ]
+    },
+    {
+      "name": "topics_update",
+      "description": "Updates a topic. Required: id. Optional: admin_only, name, space_ids. Returns array of int.",
+      "method": "PUT",
+      "path": "/topics/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "location": "path",
+          "description": "Topic ID",
+          "required": true
+        },
+        {
+          "name": "admin_only",
+          "type": "bool",
+          "location": "body",
+          "description": "Toggles if only admins and moderators can select this topic"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name"
+        },
+        {
+          "name": "space_ids",
+          "type": "array",
+          "location": "body",
+          "description": "Array of space IDs to be assigned to the topic"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# binaries
+/circle-cli
+/circle-cli-mcp
+/build/
+*.test
+*.out
+# os
+.DS_Store
