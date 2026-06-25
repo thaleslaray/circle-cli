@@ -13,7 +13,7 @@ metadata:
     install:
       - kind: go
         bins: [circle-cli]
-        module: github.com/mvanhorn/printing-press-library/library/social-and-messaging/circle/cmd/circle-cli
+        module: github.com/thaleslaray/circle-cli/cmd/circle-cli
 ---
 
 # Circle — Printing Press CLI
@@ -22,18 +22,13 @@ metadata:
 
 This skill drives the `circle-cli` binary. **You must verify the CLI is installed before invoking any command from this skill.** If it is missing, install it first:
 
-1. Install via the Printing Press installer. It defaults binaries to `$HOME/.local/bin` on macOS/Linux and `%LOCALAPPDATA%\Programs\PrintingPress\bin` on Windows:
-   ```bash
-   npx -y @mvanhorn/printing-press-library install circle --cli-only
-   ```
-2. Verify: `circle-cli --version`
-3. Ensure the reported install directory is on `$PATH` for the agent/runtime that will invoke this skill.
-
-If the `npx` install fails (no Node, offline, etc.), fall back to a direct Go install (requires Go 1.26.4 or newer). This installs into `$GOPATH/bin` (default `$HOME/go/bin`), so add that directory to `$PATH` instead:
+Install via Go (requires Go 1.26.4 or newer). This installs into `$GOPATH/bin` (default `$HOME/go/bin`), so make sure that directory is on `$PATH`:
 
 ```bash
-go install github.com/mvanhorn/printing-press-library/library/social-and-messaging/circle/cmd/circle-cli@latest
+go install github.com/thaleslaray/circle-cli/cmd/circle-cli@latest
 ```
+
+Verify: `circle-cli --version`. Or build from source: `git clone https://github.com/thaleslaray/circle-cli && cd circle-cli && go build -o circle-cli ./cmd/circle-cli`.
 
 If `--version` reports "command not found" after install, the runtime cannot see the binary directory on `$PATH`. Do not proceed with skill commands until verification succeeds.
 
@@ -509,7 +504,7 @@ Parse `$ARGUMENTS`:
 
 1. Install the MCP server:
    ```bash
-   go install github.com/mvanhorn/printing-press-library/library/social-and-messaging/circle/cmd/circle-cli-mcp@latest
+   go install github.com/thaleslaray/circle-cli/cmd/circle-cli-mcp@latest
    ```
 2. Register with Claude Code:
    ```bash
