@@ -8,4 +8,10 @@
 .DS_Store
 
 # análises/KB locais (dados da comunidade — NÃO publicar)
-/docs/
+/docs/*
+!/docs/fluxo.svg
+!/docs/referencia/
+
+.env
+.env.*
+node_modules/
